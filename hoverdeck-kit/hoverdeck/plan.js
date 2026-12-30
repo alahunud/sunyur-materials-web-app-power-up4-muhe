@@ -1,0 +1,15 @@
+// Lesson plans drafted by Claude. Only offered where the page can reach Claude; everything else works without it.
+import { app, settings, saveSettings, ask, toast, emit, clamp, nid } from './core.js';
+import { KINDS, L, pause_ } from './lesson.js';
+
+export const warmPlanner = () => { window.claude?.use?.('sample').then(s => { app.ai = s || null; if (s) emit('lesson'); }).catch(() => { }); };
+export async function draftPlan() {
+  const p = settings.planner ||= { who: 'Teenagers and adults, B1 English', min: 45 }, r = await ask({ title: 'Draft a lesson plan', text: 'Claude suggests timed steps for you to change. Student names are never sent.', ok: 'Draft it', fields: [{ id: 'topic', label: 'What is the lesson about?', value: L().title }, { id: 'who', label: 'Who is it for?', value: p.who }, { id: 'min', label: 'Minutes', type: 'number', min: 10, max: 180, value: p.min }, { id: 'page', label: 'Use the words on this page of the book', type: 'checkbox', value: true }] }); if (!r || !r.topic.trim()) return;
+  Object.assign(p, { who: r.who.trim(), min: clamp(+r.min || 45, 10, 180) }); saveSettings(); toast('Claude is drafting your plan …', { key: 'plan', ms: 60000 });
+  const text = r.page ? app.cfg.rootEl.innerText.replace(/\s+/g, ' ').trim().slice(0, 6000) : '', kinds = Object.entries(KINDS).map(([k, v]) => `"${k}" (${v.n.toLowerCase()})`).join(', ');
+  const prompt = `You are helping a teacher plan one lesson.\nTopic: ${r.topic.trim()}\nLearners: ${p.who}\nLength: exactly ${p.min} minutes in total.\n${text ? `The page of the ebook the class is reading, between the lines:\n-----\n${text}\n-----\nBuild the steps around this page.\n` : ''}\nReturn only JSON: {"title": string, "steps": [{"name": string of at most 4 words, "minutes": whole number, "kind": one of ${kinds}, "note": one practical sentence telling the teacher what to do}]}\nUse 4 to 8 steps. Start with a short warm-up and end with a wrap-up. Include at least one step where learners speak to each other. Plain, friendly English.`;
+  try {
+    const v = await app.ai.json(prompt), steps = (Array.isArray(v?.steps) ? v.steps : []).slice(0, 12).map(s => ({ id: nid(), n: String(s?.name || '').trim().slice(0, 60) || 'Step', m: clamp(Math.round(+s?.minutes) || 5, 1, 180), k: KINDS[s?.kind] ? s.kind : 'practise', note: String(s?.note || '').trim().slice(0, 400) })); if (steps.length < 2) throw { code: 'empty' };
+    const l = L(), old = { title: l.title, steps: l.steps, i: l.i, left: l.left }; pause_(); Object.assign(l, { title: String(v.title || r.topic).trim().slice(0, 90), steps, i: 0, left: null }); saveSettings(); emit('lesson'); toast(`${steps.length} steps, ${steps.reduce((a, s) => a + s.m, 0)} minutes. Change anything you like.`, { key: 'plan', ms: 8000, act: 'Undo', onact: () => { Object.assign(l, old); saveSettings(); emit('lesson'); } });
+  } catch (e) { if (e?.code === 'not_granted') { app.ai = null; emit('lesson'); } toast(e?.code === 'rate_limited' ? 'Claude is busy. Try again in a minute.' : e?.code === 'not_granted' ? 'Claude was not allowed for this page.' : 'No plan came back. Please try again.', { key: 'plan' }); }
+}

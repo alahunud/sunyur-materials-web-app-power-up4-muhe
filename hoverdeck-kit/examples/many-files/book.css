@@ -1,0 +1,5 @@
+/* Example: one file for each page. All three pages share this look and the one script in deck.js. */
+body { margin: 0; background: #fff; color: #1b1440; font: 20px/1.65 system-ui }
+svg.scene { display: block; width: 100%; aspect-ratio: 2; max-height: 60vh; background: var(--sky) }
+main { max-width: 680px; margin: auto; padding: 28px 20px 170px } h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.05; margin: 0 0 18px }
+nav { display: flex; gap: 12px; margin-top: 32px } nav a { background: #1b1440; color: #fff; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 10px }

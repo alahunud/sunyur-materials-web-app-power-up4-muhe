@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tiger in the garden</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Example: an ebook that brings its own tools. The kit is not changed: everything is added from this page. */
+  body { margin: 0; background: #fff; color: #1d2b1f; font: 21px/1.65 system-ui } header { background: #ff7a1a; padding: 40px max(20px, calc(50vw - 360px)) } h1 { font-size: 60px; line-height: 1; margin: 0; color: #27110a } main { max-width: 720px; margin: auto; padding: 36px 20px 200px }
+</style>
+</head>
+<body>
+<header><h1>Tiger in the garden</h1></header>
+<main id="page"><p>It was still dark when Mei heard the bins fall over. She looked out of the window and held her breath.</p><p>A tiger was drinking from the paddling pool. It looked up. For a long moment, neither of them moved.</p><p>Then it turned, stepped over the fence as if it was nothing, and was gone.</p></main>
+<script type="module">
+  import { HoverDeck } from '../hoverdeck/index.js';
+  const PAW = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><g fill="#27110a"><ellipse cx="50" cy="66" rx="25" ry="21"/><ellipse cx="20" cy="42" rx="10" ry="14"/><ellipse cx="40" cy="24" rx="10" ry="14"/><ellipse cx="62" cy="24" rx="10" ry="14"/><ellipse cx="81" cy="42" rx="10" ry="14"/></g></svg>';
+  const FACE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="30" cy="30" r="16" fill="#ff7a1a"/><circle cx="90" cy="30" r="16" fill="#ff7a1a"/><circle cx="60" cy="64" r="46" fill="#ff7a1a"/><ellipse cx="60" cy="84" rx="24" ry="17" fill="#fff"/><path d="M60 20v20M44 23l5 17M76 23l-5 17M15 60h18M105 60H87" stroke="#27110a" stroke-width="7" stroke-linecap="round"/><circle cx="43" cy="58" r="6" fill="#27110a"/><circle cx="77" cy="58" r="6" fill="#27110a"/><path d="M52 74h16l-8 9z" fill="#27110a"/></svg>';
+
+  // a new kind of lesson step, with the tools Bolt should bring forward for it
+  HoverDeck.kinds.predict = { n: 'Predict', c: '#ff7a1a', ic: 'eye', t: ['curtain', 'm-pairs', 'mood'] };
+
+  await HoverDeck.mount({
+    book: 'Tiger in the garden', root: '#page', pageKey: () => 'story',
+    stickers: [{ name: 'Tiger', src: FACE }, { name: 'Anak', src: '../img/orangutan.jpg' }],   // SVG text, or the address of a picture
+    lesson: { title: 'Tiger in the garden', steps: [{ n: 'What happens next?', m: 5, k: 'predict' }, { n: 'Read', m: 10, k: 'read' }, { n: 'Exit ticket', m: 3, k: 'wrap' }] }
+  });
+
+  // an icon: 24 by 24, drawn with lines
+  HoverDeck.icons.paw = '<path d="M12 12c-3 0-5.500 2.500-5.500 5 0 2 1.500 3 3 3 1 0 1.700-.5 2.500-.5s1.500.5 2.500.5c1.500 0 3-1 3-3 0-2.500-2.500-5-5.500-5Z"/><circle cx="4.500" cy="11.500" r="1.500"/><circle cx="9" cy="6" r="1.500"/><circle cx="15" cy="6" r="1.500"/><circle cx="19.500" cy="11.500" r="1.500"/>';
+
+  // a drawing tool: down, move and up get the point as { x, y } on the page and { cx, cy } on the screen
+  await HoverDeck.stickers.add('Paw', PAW);
+  let last; const print = (p, turn = 0) => HoverDeck.add({ t: 'sticker', id2: 'own-paw', x: p.x - 20, y: p.y - 20, w: 40, h: 40, r: turn }, { select: false, label: 'Paw print' });
+  HoverDeck.reg({ id: 'paws', name: 'Paw prints', icon: 'paw', cat: 'ink', draws: true, cursor: 'crosshair', tip: 'Drag to leave a trail.',
+    down(p) { last = p; print(p); }, move(p) { const dx = p.x - last.x, dy = p.y - last.y; if (Math.hypot(dx, dy) > 52) { print(p, Math.atan2(dy, dx) + Math.PI / 2); last = p; } }, up() { } });
+
+  // a floating card
+  HoverDeck.widget.add('mood', { name: 'How brave are you?', icon: 'paw', w: 300, c: '#ff7a1a', tip: 'Tap once for every answer.', build(box, api, saved) {
+    const SAY = ['Not at all', 'A little', 'Quite brave', 'Very brave']; saved.n ??= SAY.map(() => 0);      // `saved` is remembered on this device
+    const draw = () => { box.innerHTML = SAY.map((s, i) => `<button type="button" class="btn quiet" style="justify-content:space-between" data-i="${i}">${s}<b>${saved.n[i]}</b></button>`).join(''); };
+    box.onclick = e => { const b = e.target.closest('[data-i]'); if (b) { saved.n[b.dataset.i]++; draw(); } }; draw();
+  } });
+
+  // a Move: several things in one tap
+  HoverDeck.moves.add({ id: 'm-freeze', name: 'Tiger freeze', icon: 'paw', say: 'Gong, banner, ten-second timer', do() { HoverDeck.play('gong'); HoverDeck.fx.banner('Freeze!', { color: '#ff7a1a' }); HoverDeck.timer.start(10, 'freeze'); HoverDeck.widget.open('timer', null); } });
+
+  // a rule for Bolt: when this is true, bring these tools forward and say why
+  HoverDeck.rules.unshift({ id: 'story', on: () => HoverDeck.app.page === 'story' && HoverDeck.app.tool === 'browse', why: 'You are on the tiger page', t: { paws: 42, 'm-freeze': 38 } });
+</script>
+</body>
+</html>

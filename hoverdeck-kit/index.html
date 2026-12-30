@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hover Deck and Bolt</title>
+<meta name="claude:search" content="A teaching toolbox that floats over an ebook page. Teachers point, highlight, draw, paint, add stickers and GIFs, mark PDFs, edit photos, run timers and groups, and follow a timed lesson plan. Coloured tabs open like a paint swatch book, and a yellow hex button called Bolt fans out the few tools needed right now. Similar to a classroom whiteboard, screen annotation or digital teaching assistant app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..900;1,400..900&family=Literata:ital,opsz,wght@0,7..72,400..800;1,7..72,400..700&display=swap">
+<style>
+/* The sample ebook. Hover Deck itself is in /hoverdeck and is added by the script at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1f18);--ink:light-dark(#12241c,#eaf3ec);--mut:light-dark(#4c6257,#a9c0b3);--leaf:light-dark(#0e4a34,#0a3024);--fur:light-dark(#c24d10,#ff9257);--pale:light-dark(#e3f1e8,#17382b);--line:light-dark(#c3dccd,#2a5443)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 Literata,Georgia,serif;overflow-x:clip}
+.pad{padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+h1,h2,h3,nav,.sans,button{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.hero{position:relative;height:clamp(300px,50vh,460px);background:var(--leaf);color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero div{position:relative;width:100%;padding-top:90px;padding-bottom:22px;background:linear-gradient(transparent,rgba(5,30,20,.82))}
+h1{margin:0;font-weight:900;font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.035em}
+.hero p{margin:8px 0 0;font:600 17px/1.4 "Hanken Grotesk",system-ui,sans-serif}
+nav{background:var(--leaf);display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:13px 16px;min-height:48px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav .host{margin-left:auto;display:flex;align-items:center;gap:2px;--claude-color:#fff;--claude-background:transparent;--claude-height:36px;--claude-radius:8px;--claude-font-family:"Hanken Grotesk",system-ui,sans-serif}
+.cols{display:grid;grid-template-columns:minmax(0,680px) minmax(260px,320px);gap:clamp(28px,5vw,72px);justify-content:center;padding-top:34px;padding-bottom:120px}
+.cols>article>p{margin:0 0 1.05em}
+.cols>article>p:first-of-type::first-line{font-weight:600}
+h2{font-weight:800;font-size:29px;line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
+figure{margin:6px 0 22px}figure img{width:100%;display:block;border-radius:6px}figcaption{color:var(--mut);font:500 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;padding-top:7px}
+.try{background:var(--pale);border-radius:14px;padding:20px 20px 22px;align-self:start;position:sticky;top:18px}
+.try h2{font-size:21px;margin-bottom:10px}.try ol{list-style:none;margin:0;padding:0;display:grid;gap:11px;font:500 16px/1.38 "Hanken Grotesk",system-ui,sans-serif}
+.try li{display:grid;grid-template-columns:26px 1fr;gap:10px}.try li::before{content:"";width:24px;height:24px;border-radius:7px;border:2.5px solid light-dark(#0e4a34,#6fbf9a);background:var(--bg)}
+.try li.ok{color:var(--mut)}.try li.ok::before{background:#17a35b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/18px no-repeat;border-color:#17a35b}
+.small{font:500 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;color:var(--mut)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.words li{border:2px solid var(--line);border-radius:12px;padding:15px 17px}.words b{font:800 22px/1.15 "Hanken Grotesk",system-ui,sans-serif;display:block}.words i{color:var(--fur);font-style:normal;font:600 15px/1.4 "Hanken Grotesk",system-ui,sans-serif}.words p{margin:7px 0 0;font-size:16.5px;line-height:1.45}
+.q{border-top:2px solid var(--line);padding:17px 0}.q p{margin:0 0 10px;font-weight:600}.q div{display:flex;flex-wrap:wrap;gap:8px}
+.q button{font-size:16px;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--line);background:none;color:inherit;cursor:pointer}.q button:hover{background:var(--pale)}.q .right{background:#17a35b;border-color:#17a35b;color:#fff}.q .wrong{background:#d1261b;border-color:#d1261b;color:#fff}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,680px)}.try{position:static;order:-1}}
+@media(max-width:760px){body{font-size:17px}.cols{padding-bottom:180px}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+
+<script>
+{
+  const pages = {
+    read: ['Read', `<header class="hero"><img src="img/orangutan.jpg" alt="A young orangutan holding a branch"><div class="pad"><h1>My friend Anak</h1><p>A ranger's story from a reserve in Borneo</p></div></header>{nav}
+      <div class="cols pad"><article>
+        <p>My name is Adam, and I am a ranger at a wildlife reserve in Borneo. A ranger is a person who looks after a reserve and its animals. My job is to protect the rainforest and the animals that live in it.</p>
+        <p>My favourite animal here is Anak. In Malay, anak means child, and Anak is a young orangutan. Orangutans are big, orange apes with long arms. They live in trees, and they eat mostly fruit.</p>
+        <p>When Anak came to the reserve, he was very small and he was afraid of the forest. Every morning I took him outside. He climbed a tree for the first time when he was two years old. It took him a long time, but he never stopped trying.</p>
+        <figure><img src="img/reserve.jpg" alt="Tall trees in a rainforest reserve" loading="lazy"><figcaption>The reserve gives animals a safe place to live.</figcaption></figure>
+        <p>Now Anak is four. In the morning, he looks for fruit. In the afternoon, he rests in the trees. Before it gets dark, he builds a new nest from branches and leaves, and he sleeps in it all night.</p>
+        <p>Orangutans need the rainforest. It is their home. But people cut down the trees, and the orangutans lose their homes. That is why reserves are important. They give animals a safe place to live. When visitors come to see Anak, I tell them: protect the forest, and you protect his home.</p>
+      </article>
+      <aside class="try"><h2>Try it on this page</h2><ol>
+        <li data-t="bolt">Move over the yellow Bolt and pick the laser pointer.</li><li data-t="size">Scroll to make the red dot bigger or smaller.</li><li data-t="hl">Open Ink, choose Highlight words, then select a sentence.</li><li data-t="stick">Open Stickers and drag a star onto the orangutan.</li><li data-t="lesson">Open Lesson and press Start. Watch what Bolt offers next.</li><li data-t="turn">Go to Words, then come back. Your notes are still here.</li></ol>
+        <p class="small" style="margin:14px 0 0">A sample ebook page with sample notes on it. To wipe them, open Boards and choose Clear this page.</p></aside></div>`],
+    words: ['Words', `{nav}<div class="pad" style="padding-top:34px;padding-bottom:140px;max-width:1160px;margin:0 auto"><h2>Words from the story</h2><ul class="words">${[['ranger', 'RAYN·jer', 'a person who looks after a forest or a park'], ['reserve', 'rih·ZURV', 'land where animals are kept safe'], ['orangutan', 'uh·RANG·uh·tan', 'a big orange ape with long arms'], ['afraid', 'uh·FRAYD', 'feeling fear'], ['branch', 'BRANCH', 'an arm of a tree'], ['nest', 'NEST', 'a bed or home that an animal builds'], ['rainforest', 'RAYN·for·ist', 'a thick, wet, warm forest'], ['protect', 'pruh·TEKT', 'to keep something safe'], ['visitor', 'VIZ·ih·ter', 'a person who comes to see a place']].map(([w, s, m]) => `<li><b>${w}</b><i>${s}</i><p>${m}</p></li>`).join('')}</ul></div>`],
+    practice: ['Practice', `{nav}<div class="pad" style="padding-top:34px;padding-bottom:140px;max-width:760px;margin:0 auto"><h2>What do you remember?</h2>${[['Where does Adam work?', ['In a zoo', 'At a reserve', 'On a farm'], 1], ['How old was Anak when he first climbed a tree?', ['One', 'Two', 'Four'], 1], ['What does Anak build before it gets dark?', ['A nest', 'A fire', 'A wall'], 0], ['Why are reserves important?', ['They sell fruit', 'They keep animals safe', 'They are near the sea'], 1]].map(([q, a, r]) => `<div class="q"><p>${q}</p><div>${a.map((x, i) => `<button type="button" data-r="${i === r ? 1 : 0}">${x}</button>`).join('')}</div></div>`).join('')}</div>`]
+  };
+  const now = () => (pages[location.hash.slice(1)] ? location.hash.slice(1) : 'read');
+  const show = () => { const k = now(), nav = `<nav class="pad" aria-label="Pages">${Object.entries(pages).map(([id, p]) => `<a href="#${id}"${id === k ? ' aria-current="page"' : ''}>${p[0]}</a>`).join('')}<span class="host"><claude-comment></claude-comment><claude-share></claude-share></span></nav>`; document.getElementById('page').innerHTML = pages[k][1].replace('{nav}', nav); scrollTo(0, 0); marks(); };
+  const done = new Set(); window.tried = t => { done.add(t); marks(); };
+  const marks = () => document.querySelectorAll('.try li').forEach(li => li.classList.toggle('ok', done.has(li.dataset.t)));
+  addEventListener('hashchange', show); show();
+  document.addEventListener('click', e => { const b = e.target.closest('.q button'); if (b) { b.parentNode.querySelectorAll('button').forEach(x => { x.className = ''; }); b.className = b.dataset.r === '1' ? 'right' : 'wrong'; } });
+}
+</script>
+
+<!-- Everything an ebook needs to gain the Deck and Bolt -->
+<script type="module">
+import { HoverDeck } from './hoverdeck/index.js';
+const at = q => { const e = document.querySelector(q).getBoundingClientRect(), r = document.getElementById('page').getBoundingClientRect(); return { x: e.left - r.left, y: e.top - r.top, w: e.width, h: e.height }; };
+const deck = await HoverDeck.mount({
+  book: 'Hover Deck sample', root: '#page', pageKey: () => location.hash.slice(1) || 'read', pageName: k => ({ read: 'My friend Anak', words: 'Words from the story', practice: 'What do you remember?' })[k],
+  lesson: { title: 'Unit 7: My friend Anak', steps: [{ n: 'Look at the photo', m: 4, k: 'warm' }, { n: 'New words', m: 8, k: 'teach' }, { n: 'Read the story', m: 12, k: 'read' }, { n: 'Practice', m: 10, k: 'practise' }, { n: 'Turn and talk', m: 8, k: 'talk' }, { n: 'Exit ticket', m: 3, k: 'wrap' }] },
+  roster: ['Aisha', 'Ben', 'Chloe', 'Daniel', 'Farah', 'Hugo', 'Mei', 'Noor', 'Priya', 'Sam'], pins: ['laser'],
+  samples: { read(s) { // a few notes so the page opens mid-lesson
+    const { scene } = HoverDeck, L = s.layers[0].objs, mark = (i, words, st, c) => { const el = document.querySelector(`article p:nth-of-type(${i})`), f = el.textContent.indexOf(words); L.push({ id: 's' + L.length, t: 'hl', st, c, q: words, p: scene.pathOf(el), from: f, to: f + words.length, x: 0, y: 0, w: 1, h: 1 }); };
+    mark(2, 'Orangutans are big, orange apes with long arms.', 'hl', '#ffe14d'); mark(3, 'he never stopped trying', 'hl', '#b8f36b'); mark(1, 'wildlife reserve', 'ul', '#e5322d'); const h = at('.hero'), put = o => L.push(scene.anchor({ id: 's' + L.length, ...o }, s));
+    put({ t: 'sticker', id2: 'star', x: Math.min(h.w * .8, h.w - 120), y: h.y + 46, w: 96, h: 97, r: .14 }); if (innerWidth > 900) put({ t: 'text', text: 'How does he feel? How do you know?', x: h.w - 330, y: h.y + Math.min(190, h.h - 150), w: 186, h: 118, minH: 110, fs: 25, ff: 'Patrick Hand', bg: '#fff0a3', note: true, c: '#1c1a17', pad: 15, rad: 4, r: -.045 }); } }
+});
+const { on } = HoverDeck; on('ran', r => { if (r.from === 'bolt') tried('bolt'); }); let size = 0; on('ink', () => { if (HoverDeck.app.items.get(HoverDeck.app.tool)?.pointer && ++size > 2) tried('size'); }); on('added', o => { if (!o) tried('hl'); else if (/sticker|gif|emoji/.test(o.t)) tried('stick'); }); on('lesson', () => { if (HoverDeck.lesson.state().run) tried('lesson'); }); addEventListener('hashchange', () => { if (location.hash === '#read') tried('turn'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The life of a star</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Example: one long page. The contents links change the #name, but it is still one page, so pageKey always gives the same answer. */
+  body { margin: 0; background: #141033; color: #f3efff; font: 19px/1.7 Georgia, serif }
+  nav { position: sticky; top: 0; background: #ff5a36; padding: 0 max(20px, calc(50vw - 340px)); font: 700 16px system-ui } nav a { color: #1c0b2e; display: inline-block; padding: 14px 16px 14px 0 }
+  main { max-width: 680px; margin: auto; padding: 40px 20px 200px } h1 { font-size: 56px; line-height: 1.05 } section { min-height: 80vh; scroll-margin-top: 60px } h2 { font-size: 34px; color: #ffc2b3 }
+</style>
+</head>
+<body>
+<nav><a href="#cloud">Cloud</a><a href="#fire">Fire</a><a href="#end">End</a></nav>
+<main>
+  <h1>The life of a star</h1>
+  <section id="cloud"><h2>A cold cloud</h2><p>A star begins as a huge cloud of gas and dust. The cloud is very cold and very dark. Slowly, it pulls itself together and becomes smaller and warmer.</p></section>
+  <section id="fire"><h2>A long fire</h2><p>When the middle is hot enough, the star starts to shine. It can shine for billions of years. Our Sun is about halfway through its life.</p></section>
+  <section id="end"><h2>A quiet end</h2><p>One day the fuel is gone. A star like our Sun grows large and red, lets its outer layers go, and leaves a small white star behind.</p></section>
+</main>
+<script type="module">
+  import { HoverDeck } from '../hoverdeck/index.js';
+  await HoverDeck.mount({ book: 'The life of a star', root: 'main', pageKey: () => 'all' });
+</script>
+</body>
+</html>

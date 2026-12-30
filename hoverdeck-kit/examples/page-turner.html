@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kite day</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Example: a page-turner. The pages sit side by side and slide behind a window. The page number lives in the script, not in the address. */
+  body { margin: 0; background: #0b6fb8; font: 24px/1.5 system-ui } .window { position: absolute; inset: 24px 24px 96px 84px; overflow: hidden; border-radius: 18px; background: #fff }
+  #strip { display: flex; height: 100%; transition: transform .6s ease } article { flex: 0 0 100%; overflow: auto; display: grid; grid-template-rows: 1fr auto; box-sizing: border-box } .pic { min-height: 200px } p { margin: 0; padding: 22px 32px 30px; max-width: 34em }
+  .turn { position: absolute; bottom: 24px; left: 84px; display: flex; gap: 10px } button { font: 700 18px system-ui; padding: 12px 22px; border: 0; border-radius: 10px; background: #ffd400; color: #13263a } @media (prefers-reduced-motion: reduce) { #strip { transition: none } }
+</style>
+</head>
+<body>
+<div class="window"><div id="strip"></div></div>
+<div class="turn"><button id="back">Back</button><button id="next">Next page</button></div>
+<script type="module">
+  const PAGES = [['#bfe6ff', 'The wind is strong today. Tom has a new kite.'], ['#ffe08a', 'He runs across the field and the kite jumps into the sky.'], ['#ffb5a3', 'Suddenly the string breaks. The kite flies away over the trees.'], ['#b9efc6', 'A small girl on the other side is waving. She has the kite in her hand.']], strip = document.querySelector('#strip');
+  strip.innerHTML = PAGES.map(([c, t], i) => `<article id="p${i + 1}"><div class="pic" style="background:${c}"></div><p>${t}</p></article>`).join('');
+  let n = 0; const go = d => { n = Math.min(PAGES.length - 1, Math.max(0, n + d)); strip.dataset.page = n + 1; strip.style.transform = `translateX(${-100 * n}%)`; };
+  document.querySelector('#next').onclick = () => go(1); document.querySelector('#back').onclick = () => go(-1); go(0);
+</script>
+<script type="module">
+  import { HoverDeck } from '../hoverdeck/index.js';
+  const strip = document.querySelector('#strip');
+  await HoverDeck.mount({ book: 'Kite day', root: strip, pageKey: () => 'page-' + strip.dataset.page, pageName: k => k.replace('-', ' ') });
+</script>
+</body>
+</html>

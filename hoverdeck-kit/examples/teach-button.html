@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Street food</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Example: students see a plain ebook. The Deck loads only on the device where the teacher has pressed Teach. */
+  body { margin: 0; background: #fff6ec; color: #2b1a12; font: 20px/1.65 system-ui } header { background: #e2411f; color: #fff; padding: 36px max(20px, calc(50vw - 340px)); display: flex; justify-content: space-between; align-items: center; gap: 20px } h1 { margin: 0; font-size: 46px } main { max-width: 680px; margin: auto; padding: 36px 20px 160px }
+  #teach { font: 700 16px system-ui; min-height: 44px; padding: 0 18px; border: 2px solid #fff; border-radius: 10px; background: none; color: #fff }
+</style>
+</head>
+<body>
+<header><h1>Street food</h1><button id="teach">Teach</button></header>
+<main><p>In the evening the street changes. Small kitchens on wheels arrive, one after another, and the air fills with smoke and spice.</p><p>Everybody has a favourite. Some people wait half an hour for one bowl of noodles. They say the wait is part of the taste.</p></main>
+<script type="module">
+  const KEY = 'teach', button = document.querySelector('#teach');
+  const teaching = v => { try { return v === undefined ? localStorage.getItem(KEY) === '1' : v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch { return false; } };
+  async function start() {
+    button.textContent = 'Stop teaching';
+    const { HoverDeck } = await import('../hoverdeck/index.js'); // nothing of the kit is loaded before this line
+    await HoverDeck.mount({ book: 'Street food', root: 'main', pageKey: () => 'all' });
+  }
+  button.onclick = () => { if (teaching()) { teaching(false); location.reload(); } else { teaching(true); start(); } };
+  if (teaching()) start();
+</script>
+</body>
+</html>

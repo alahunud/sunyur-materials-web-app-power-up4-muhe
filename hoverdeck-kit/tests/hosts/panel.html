@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Test ebook in a scrolling panel</title>
+<!-- Test page: the root scrolls by itself, and holds a wide table that scrolls sideways. Options come from the address: ?book= &plan= &hide= &keys=0 &units &rtl &thin &fab -->
+<style>body{margin:0;font:18px/1.6 Georgia,serif;height:100vh}header{height:60px;background:#ddd}#view{position:absolute;inset:60px 80px 40px;overflow:auto;padding:20px 90px;border:1px solid #999}.wide{overflow-x:auto}.wide table{width:1800px}</style>
+<header>Header</header>
+<div id="wrap"><div id="view"><h1>Bees</h1><p id="a">Bees tell each other where the flowers are. They do not use words. They dance.</p><p>A bee that finds good flowers flies home and dances in the dark of the hive. The other bees stand close and feel every step.</p><p>If the flowers are near, the dance is a small circle. If they are far away, the bee walks in a straight line, shakes her body and turns back to the start.</p><div class="wide"><table><tr><td>one</td><td id="cell">two</td><td>three</td></tr></table></div><p>Bees need water too.</p><p>They bring it home in small drops.</p><p>On hot days they fan the water with their wings to cool the hive.</p><p>In winter they stay close together to keep warm.</p><p>A hive can hold fifty thousand bees.</p><p>Only one of them is the queen.</p><p>She can live for five years.</p><p>The others live for a few weeks.</p></div></div>
+<script type="module">
+  import { HoverDeck } from '../../hoverdeck/index.js'; const q = new URLSearchParams(location.search), plan = q.get('plan'); if (q.has('rtl')) document.documentElement.dir = 'rtl'; if (q.has('fab')) document.body.insertAdjacentHTML('beforeend', '<nav style="position:fixed;right:16px;bottom:16px"><button id="fab" style="width:64px;height:64px">Aa</button></nav>');
+  const UNITS = { u1: { title: 'Unit one', steps: [{ n: 'A', m: 3, k: 'warm' }, { n: 'B', m: 4, k: 'read' }] }, u2: { title: 'Unit two', steps: [{ n: 'C', m: 5, k: 'talk' }] } };
+  window.HD = await HoverDeck.mount({ book: q.get('book') || 'Panel test', root: '#view', pageKey: () => location.hash.slice(1) || 'one', fonts: false, keys: q.get('keys') !== '0', hide: q.get('hide')?.split(','), lesson: q.has('thin') ? { steps: [{ n: 'Only a name' }, { n: 'Text', m: '7', k: 'read' }, { m: 0, k: 'odd' }] } : q.has('units') ? k => UNITS[k] : plan ? { title: 'Plan ' + plan, steps: [{ n: 'Start', m: 3, k: 'warm' }, { n: 'End', m: 2, k: 'wrap' }] } : undefined });
+  clearTimeout(HD.app.intro); window.ready = 1;
+</script>
+</html>

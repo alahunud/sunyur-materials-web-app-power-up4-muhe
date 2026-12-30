@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where rain goes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Example: the ebook is a PDF. The page is only its cover. Every PDF page opens as a board, so all pens, stickers and notes work on it. */
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; text-align: center; background: #0a4fa3; color: #fff; font: 20px/1.5 system-ui } h1 { font-size: clamp(44px, 8vw, 92px); line-height: 1; margin: 0 0 24px }
+  button { font: 700 20px system-ui; padding: 16px 30px; border: 0; border-radius: 12px; background: #ff6b4a; color: #22100a }
+</style>
+</head>
+<body>
+<main><h1>Where rain goes</h1><button id="open">Open the book</button></main>
+<script type="module">
+  import { HoverDeck } from '../hoverdeck/index.js';
+  await HoverDeck.mount({ book: 'Where rain goes', root: 'main', pageKey: () => 'cover' });
+  document.querySelector('#open').onclick = async () => {
+    const kept = HoverDeck.scene.boards.find(b => b.bg.type === 'pdf');   // opened before on this device: go back to it, with its notes
+    if (kept) return HoverDeck.app.open(kept);
+    const pdf = await (await fetch('book.pdf')).blob();
+    HoverDeck.files([new File([pdf], 'Where rain goes.pdf', { type: 'application/pdf' })]);
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How bees talk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Figtree:wght@400..700&display=swap">
+<style>
+  /* Starter ebook: three pages, chosen by the #name in the address. Copy this file, then change the words, the colours and the setup at the end. */
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #1b1220); --ink: light-dark(#2a1430, #f7eefa); --field: light-dark(#ffe3ef, #35203d); --hot: #d3125f; --leaf: light-dark(#0c6b4f, #6fd6ae); --sun: #ffb300; }
+  :root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+  * { box-sizing: border-box; min-width: 0 }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.65 Figtree, system-ui, sans-serif }
+  h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.08; text-wrap: balance; margin: 0 0 .5em } h1 { font-size: clamp(40px, 7vw, 76px) } h2 { font-size: 32px }
+  nav { background: var(--hot); color: #fff; padding: 0 max(20px, calc(50vw - 520px)); display: flex; flex-wrap: wrap }
+  nav a { color: inherit; padding: 14px 18px; text-decoration: none; font-weight: 700 } nav a[aria-current] { background: var(--bg); color: var(--ink) }
+  .top { background: var(--field); padding: 48px max(20px, calc(50vw - 520px)) 40px; display: grid; grid-template-columns: 1fr minmax(220px, 420px); gap: 32px; align-items: center }
+  .text { max-width: 720px; margin: 0 auto; padding: 44px 20px 140px } .text p { margin: 0 0 1.2em }
+  dl { display: grid; gap: 14px } dl div { background: var(--field); padding: 16px 20px; border-radius: 14px } dt { font: 700 24px Fraunces, serif } dd { margin: 4px 0 0 }
+  li { margin-bottom: 1em } svg { width: 100%; height: auto; display: block }
+  @media (max-width: 720px) { .top { grid-template-columns: 1fr } }
+</style>
+</head>
+<body>
+<nav aria-label="Pages"><a href="#read">Read</a><a href="#words">Words</a><a href="#try">Try</a></nav>
+
+<!-- The Deck works on whatever is inside this element. It stays in the document; only its contents change. -->
+<main id="page"></main>
+
+<!-- The ebook -->
+<script type="module">
+  const DANCE = `<svg viewBox="0 0 420 300" role="img" aria-label="The path of a waggle dance: a straight shaky line and two loops back to the start"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M210 255C60 250 60 60 210 55" stroke="#0c9a6d"/><path d="M210 255C360 250 360 60 210 55" stroke="#0c9a6d"/><path d="M210 255q16-12 0-25t0-25 0-25 0-25 0-25 0-25 0-25 0-25" stroke="#d3125f"/></g><g transform="translate(210 62)"><ellipse cx="-20" cy="6" rx="21" ry="12" fill="#fff" opacity=".9" transform="rotate(-24)"/><ellipse cx="20" cy="6" rx="21" ry="12" fill="#fff" opacity=".9" transform="rotate(24)"/><ellipse cy="12" rx="17" ry="25" fill="#ffb300"/><path d="M-16 6h32M-17 17h34" stroke="#2a1430" stroke-width="7"/><circle cy="-18" r="12" fill="#2a1430"/></g></svg>`;
+  const PAGES = {
+    read: ['Read', `<header class="top"><h1>How bees talk</h1>${DANCE}</header><article class="text">
+      <p>A honeybee cannot say where the flowers are. She has to show it. When she finds a good place, she flies home, walks onto the honeycomb and starts to dance.</p>
+      <p>She walks in a straight line and shakes her body from side to side. Then she turns, walks back to the start and does it again. Scientists call this the waggle dance.</p>
+      <p>The line tells the other bees which way to fly. The length of the shake tells them how far to go. A long shake means a long journey.</p>
+      <p>It is dark inside the hive, so the other bees do not watch. They stand close to the dancer and feel every step. Then they fly out and find the same flowers.</p></article>`],
+    words: ['Words', `<article class="text"><h2>Words to keep</h2><dl><div><dt>hive</dt><dd>the home of a group of bees</dd></div><div><dt>honeycomb</dt><dd>the wall of small wax rooms where bees keep honey</dd></div><div><dt>waggle</dt><dd>to move quickly from side to side</dd></div><div><dt>journey</dt><dd>a trip from one place to another</dd></div></dl></article>`],
+    try: ['Try', `<article class="text"><h2>Try it together</h2><ol><li>What does a long shake mean?</li><li>Why do the other bees stand close to the dancer?</li><li>Hide something in the room. Tell your partner where it is with a dance. You may not speak or point.</li></ol></article>`]
+  };
+  const show = () => { const k = PAGES[location.hash.slice(1)] ? location.hash.slice(1) : 'read'; document.querySelector('#page').innerHTML = PAGES[k][1]; document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + k)); scrollTo(0, 0); };
+  addEventListener('hashchange', show); show();
+</script>
+
+<!-- Hover Deck and Bolt. They have a script tag of their own, so the ebook shows at once and never depends on them. -->
+<script type="module">
+  import { HoverDeck } from './hoverdeck/index.js';
+  await HoverDeck.mount({
+    book: 'How bees talk',                          // keep this name for good: notes are saved under it
+    root: '#page',
+    pageKey: () => location.hash.slice(1) || 'read', // a short, lasting name for the page on screen
+    pageName: k => document.querySelector(`nav a[href="#${k}"]`)?.textContent || k,
+    lesson: { title: 'How bees talk', steps: [
+      { n: 'Guess the dance', m: 4, k: 'warm' }, { n: 'New words', m: 6, k: 'teach' }, { n: 'Read together', m: 10, k: 'read' },
+      { n: 'Dance and guess', m: 12, k: 'make' }, { n: 'Turn and talk', m: 5, k: 'talk' }, { n: 'Exit ticket', m: 3, k: 'wrap' }
+    ] }
+  });
+</script>
+</body>
+</html>
