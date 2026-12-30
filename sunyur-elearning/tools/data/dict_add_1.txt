@@ -1,0 +1,160 @@
+# en | ar | zh | glyph   (words and phrases met in Weeks 5-12 that the Week 1-4 dictionary did not cover)
+able | قادر على | 能够 |
+above | فوق | 在……上方 |
+accept | يقبل | 接受 |
+acrobatics | الألعاب البهلوانية | 杂技 | 🤸
+action | فعل / حركة | 动作 / 行动 |
+active | نشيط | 积极的 / 活跃的 |
+activity | نشاط | 活动 |
+actually | في الحقيقة | 其实 / 实际上 |
+add | يضيف | 添加 / 加 | ➕
+addition | إضافة / جمع | 增加 / 加法 |
+address | عنوان | 地址 | 🏠
+adjective | صفة | 形容词 |
+admire | يُعجَب بـ / يُقدّر | 钦佩 / 欣赏 |
+adverb | ظرف / حال | 副词 |
+advice | نصيحة | 建议 |
+allow | يسمح | 允许 |
+animal | حيوان | 动物 | 🐾
+anybody | أي شخص | 任何人 |
+anything | أي شيء | 任何事 / 任何东西 |
+applaud | يصفّق | 鼓掌 | 👏
+applause | تصفيق | 掌声 | 👏
+apple | تفاحة | 苹果 | 🍎
+area | منطقة / مساحة | 地区 / 面积 |
+arm | ذراع | 手臂 | 💪
+arrive | يصل | 到达 |
+article | مقال / أداة تعريف | 文章 / 冠词 | 📰
+asleep | نائم | 睡着的 | 😴
+assistant | مساعد | 助手 |
+athlete | رياضي | 运动员 | 🏅
+audio | صوت / تسجيل صوتي | 音频 | 🎧
+audition | تجربة أداء | 试镜 |
+away | بعيدًا | 离开 / 远处 |
+background | خلفية | 背景 |
+band | فرقة موسيقية / شريط | 乐队 / 带子 | 🎸
+base | قاعدة / أساس | 基础 / 基地 |
+beautiful | جميل | 美丽的 |
+become | يصبح | 成为 / 变得 |
+begin | يبدأ | 开始 |
+beginner | مبتدئ | 初学者 |
+belong | ينتمي | 属于 |
+below | تحت / أسفل | 在……下面 |
+beside | بجانب | 在……旁边 |
+best | الأفضل | 最好的 |
+better | أفضل | 更好的 |
+bigger | أكبر | 更大的 |
+biggest | الأكبر | 最大的 |
+bike | دراجة | 自行车 | 🚲
+blew | نفخ (ماضي blow) | 吹（blow 的过去式） |
+boat | قارب | 船 | ⛵
+body | جسم | 身体 |
+book | كتاب / يحجز | 书 / 预订 | 📖
+booklet | كتيّب | 小册子 |
+born | مولود | 出生 |
+bottle | زجاجة | 瓶子 |
+bottom | أسفل / قاع | 底部 |
+bought | اشترى (ماضي buy) | 买了（buy 的过去式） |
+bowl | وعاء / صحن | 碗 | 🥣
+breathe | يتنفّس | 呼吸 |
+broken | مكسور | 坏了的 / 破的 |
+brought | أحضر (ماضي bring) | 带来了（bring 的过去式） |
+building | مبنى | 建筑 / 大楼 | 🏢
+busier | أكثر انشغالًا | 更忙的 |
+cable | كابل / حبل معدني | 缆绳 / 电缆 |
+cable car | تلفريك | 缆车 | 🚡
+calculator | آلة حاسبة | 计算器 | 🧮
+campfire | نار المخيّم | 篝火 | 🔥
+canopy | مظلّة الغابة / ظلّة | 树冠 / 遮篷 |
+capital | عاصمة | 首都 |
+capital letter | حرف كبير | 大写字母 | 🔠
+car | سيارة | 汽车 | 🚗
+caravan | قافلة / مقطورة سكنية | 大篷车 / 房车 |
+case | حالة | 情况 / 案件 |
+center | مركز / وسط | 中心 |
+centre | مركز / وسط | 中心 |
+chair | كرسي | 椅子 | 🪑
+challenge | تحدٍّ | 挑战 |
+champion | بطل | 冠军 | 🏆
+checklist | قائمة مراجعة | 清单 | ✅
+chef | طاهٍ / شيف | 厨师 | 🧑‍🍳
+child | طفل | 孩子 |
+children | أطفال | 孩子们 |
+choice | اختيار | 选择 |
+choose | يختار | 选择 |
+chose | اختار (ماضي choose) | 选择了（choose 的过去式） |
+circle | دائرة | 圆圈 | ⭕
+clap | يصفّق | 拍手 | 👏
+class | صف / حصّة | 班级 / 课 |
+clause | جملة فرعية / عبارة | 从句 |
+clock | ساعة حائط | 钟 | 🕒
+clothing | ملابس | 衣服 | 👕
+coach | مدرّب | 教练 |
+coldest | الأبرد | 最冷的 |
+colourful | ملوّن / زاهي الألوان | 色彩丰富的 | 🌈
+comma | فاصلة | 逗号 |
+comparative | صيغة المقارنة | 比较级 |
+comparison | مقارنة | 比较 |
+complete | يُكمل / كامل | 完成 / 完整的 |
+computer | حاسوب | 电脑 | 💻
+concert | حفل موسيقي | 音乐会 | 🎶
+concluding sentence | جملة ختامية | 结尾句 |
+conclusion | خاتمة / استنتاج | 结论 |
+conditional | شرطي | 条件句 |
+confidence | ثقة | 自信 |
+confirm | يؤكّد | 确认 |
+consonant | حرف صامت (ساكن) | 辅音 |
+contestant | متسابق | 参赛者 |
+continuous | مستمرّ | 持续的 / 进行时的 |
+conversation | محادثة | 对话 | 💬
+copy | ينسخ / نسخة | 复制 / 副本 |
+corner | زاوية / ركن | 角落 |
+corridor | ممرّ | 走廊 |
+countable | معدود | 可数的 |
+course | دورة / مقرّر | 课程 |
+cousin | ابن العم / ابن الخال | 堂兄弟姐妹 / 表兄弟姐妹 |
+cream | قشدة / كريمة | 奶油 / 乳霜 |
+cross | يعبر / صليب | 穿过 / 十字 |
+curious | فضولي | 好奇的 |
+curved | منحنٍ | 弯曲的 |
+customer | زبون | 顾客 |
+cyan | سماوي (سيان) | 青色 |
+dancer | راقص | 舞者 | 💃
+date | تاريخ / موعد | 日期 | 📅
+daytime | النهار | 白天 | ☀️
+debate | نقاش / مناظرة | 辩论 |
+decision | قرار | 决定 |
+defend | يدافع عن | 保护 / 捍卫 |
+desk | مكتب (طاولة) | 书桌 |
+destroy | يدمّر | 破坏 / 摧毁 |
+dialogue | حوار | 对话 |
+difference | فرق | 区别 / 不同 |
+digit | رقم (خانة) | 数字 / 位数 |
+director | مدير / مخرج | 导演 / 主管 | 🎬
+disagreement | خلاف | 分歧 |
+disappear | يختفي | 消失 |
+discussion | مناقشة | 讨论 |
+disturb | يزعج | 打扰 |
+drier | أجفّ | 更干燥的 |
+drop | يُسقط / قطرة | 掉落 / 滴 | 💧
+driver | سائق | 司机 | 🚚
+earlier | أبكر / سابقًا | 更早的 |
+easier | أسهل | 更容易的 |
+else | آخر / غير ذلك | 其他 |
+empathy | تعاطف | 同理心 |
+encourage | يشجّع | 鼓励 |
+end | نهاية / ينتهي | 结束 / 末尾 |
+equipment | معدّات | 设备 / 装备 |
+event | حدث / فعالية | 活动 / 事件 |
+ever | في أي وقت / قط | 曾经 |
+everybody | الجميع | 每个人 |
+everyone | الجميع | 每个人 |
+everything | كل شيء | 每件事 / 一切 |
+everywhere | في كل مكان | 到处 |
+evidence | دليل | 证据 |
+exactly | تمامًا | 确切地 |
+exercise | تمرين | 练习 / 锻炼 |
+expect | يتوقّع | 期待 / 预计 |
+explanation | شرح | 解释 |
+expression | تعبير | 表达 |
+extra | إضافي | 额外的 |

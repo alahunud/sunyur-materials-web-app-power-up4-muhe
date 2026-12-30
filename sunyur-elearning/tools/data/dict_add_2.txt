@@ -1,0 +1,212 @@
+face | وجه | 脸 | 🙂
+famous | مشهور | 著名的 |
+farm | مزرعة | 农场 | 🚜
+feet | أقدام | 脚（复数） | 🦶
+fell | سقط (ماضي fall) | 摔倒了（fall 的过去式） |
+felt | شعر (ماضي feel) | 感觉到了（feel 的过去式） |
+festival | مهرجان | 节日 / 庆典 | 🎉
+fewer | أقلّ (للمعدود) | 更少的 |
+fill | يملأ | 填满 / 填写 |
+final | نهائي | 最终的 |
+fine | جيد / غرامة | 很好 / 罚款 |
+firefly | يراعة (حباحب) | 萤火虫 | ✨
+flame | لهب | 火焰 | 🔥
+flew | طار (ماضي fly) | 飞了（fly 的过去式） |
+flip | يقلب | 翻转 |
+float | يطفو | 漂浮 |
+floor | أرضية / طابق | 地板 / 楼层 |
+flow | يتدفّق | 流动 |
+follow-up | متابعة | 后续 / 跟进 |
+food | طعام | 食物 | 🍽️
+football | كرة القدم | 足球 | ⚽
+forest | غابة | 森林 | 🌲
+forget | ينسى | 忘记 |
+forgot | نسي (ماضي forget) | 忘记了（forget 的过去式） |
+form | شكل / استمارة | 形式 / 表格 |
+forward | إلى الأمام | 向前 |
+found | وجد (ماضي find) | 找到了（find 的过去式） |
+frequency | تكرار | 频率 |
+fresh | طازج | 新鲜的 |
+fridge | ثلاجة | 冰箱 |
+fried | مقلي | 油炸的 / 炒的 |
+friendship | صداقة | 友谊 |
+front | أمام / واجهة | 前面 |
+general | عام | 一般的 / 普遍的 |
+gentle | لطيف / رقيق | 温柔的 |
+giant | عملاق / ضخم | 巨人 / 巨大的 |
+glass | زجاج / كأس | 玻璃 / 玻璃杯 | 🥛
+goal | هدف | 目标 / 进球 | 🥅
+golden | ذهبي | 金色的 |
+gone | ذهب (اسم المفعول من go) | 去了（go 的过去分词） |
+grandfather | جدّ | 爷爷 / 外公 | 👴
+grandmother | جدّة | 奶奶 / 外婆 | 👵
+grass | عشب | 草 | 🌿
+gray | رمادي | 灰色 |
+grey | رمادي | 灰色 |
+great | عظيم / رائع | 很棒的 / 伟大的 |
+greet | يُحيّي | 问候 |
+grew | نما / زرع (ماضي grow) | 生长了（grow 的过去式） |
+grilled | مشويّ | 烤的 |
+ground | أرض | 地面 |
+group | مجموعة | 小组 / 团体 |
+grow | ينمو / يزرع | 生长 / 种植 | 🌱
+guest | ضيف | 客人 |
+guide | دليل / مرشد | 导游 / 指南 |
+hand | يد | 手 | ✋
+hang | يعلّق | 悬挂 |
+happen | يحدث | 发生 |
+harbour | ميناء | 港口 | ⚓
+hardest | الأصعب / الأشدّ | 最难的 / 最硬的 |
+harm | ضرر | 伤害 |
+head | رأس | 头 |
+health | صحة | 健康 |
+hide | يخفي / يختبئ | 隐藏 |
+high | عالٍ | 高的 |
+hill | تلّ | 小山 | ⛰️
+honest | صادق | 诚实的 |
+honestly | بصراحة | 老实说 |
+hopscotch | لعبة الحجلة | 跳房子 |
+host | مضيف | 主人 / 主持人 |
+hotter | أحرّ | 更热的 |
+hottest | الأحرّ | 最热的 |
+however | لكن / ومع ذلك | 然而 |
+hurry | يستعجل | 赶快 |
+hurt | يؤلم / يجرح | 受伤 / 疼 |
+ideal | مثالي | 理想的 |
+imperative | صيغة الأمر | 祈使句 |
+impossible | مستحيل | 不可能的 |
+include | يتضمّن | 包括 |
+indent | مسافة بادئة | 缩进 |
+inner | داخلي | 内部的 |
+ink | حبر | 墨水 |
+instead | بدلًا من | 代替 / 而不是 |
+instruction | تعليمات | 指示 / 说明 |
+interested | مهتمّ | 感兴趣的 |
+intern | متدرّب | 实习生 |
+internet | الإنترنت | 互联网 | 🌐
+interrupt | يقاطع | 打断 |
+interview | مقابلة | 采访 / 面试 | 🎤
+introduction | مقدّمة | 介绍 / 引言 |
+investigate | يحقّق | 调查 | 🔎
+irregular | شاذّ (غير منتظم) | 不规则的 |
+item | عنصر / غرض | 项目 / 物品 |
+jewellery | مجوهرات | 珠宝 | 💍
+joke | نكتة | 笑话 |
+journalist | صحفي | 记者 |
+jury | لجنة تحكيم | 评审团 |
+keep | يحتفظ بـ / يُبقي | 保持 / 保留 |
+kid | طفل | 小孩 |
+kilometre | كيلومتر | 公里 |
+knee | ركبة | 膝盖 |
+lace | رباط الحذاء | 鞋带 |
+lamp | مصباح | 灯 | 💡
+lane | ممرّ / حارة | 小巷 / 车道 |
+language | لغة | 语言 |
+large | كبير | 大的 |
+leaf | ورقة شجر | 叶子 | 🍃
+leaves | أوراق الشجر | 叶子（复数） | 🍂
+least | الأقلّ | 最少 |
+leave | يغادر / يترك | 离开 |
+lesson | درس | 课 |
+letter | رسالة / حرف | 信 / 字母 | ✉️
+life | حياة | 生活 / 生命 |
+lives | يعيش / حيوات | 居住 / 生活（复数） |
+limit | حدّ | 限制 |
+line | خطّ / سطر | 线 / 行 |
+lips | شفاه | 嘴唇 | 👄
+little | صغير / قليل | 小的 / 一点 |
+live | يعيش / يسكن | 住 / 生活 |
+local | محلّي | 当地的 |
+lorry | شاحنة | 卡车 | 🚛
+luck | حظّ | 运气 | 🍀
+magazine | مجلّة | 杂志 |
+magenta | أرجواني (ماجنتا) | 品红色 |
+manage | يُدير / يتدبّر | 管理 / 设法做到 |
+manager | مدير | 经理 |
+mangrove | أشجار المانغروف | 红树林 |
+mark | علامة / درجة | 记号 / 分数 |
+market | سوق | 市场 |
+match | يطابق / مباراة | 配对 / 比赛 |
+matter | مسألة / يهمّ | 事情 / 要紧 |
+mean | يعني | 意思是 |
+media | وسائل الإعلام | 媒体 |
+medium | متوسّط | 中等的 |
+memory | ذاكرة | 记忆 |
+metre | متر | 米 |
+mice | فئران | 老鼠（复数） | 🐭
+mini | صغير | 迷你的 |
+mission | مهمّة | 任务 | 🎯
+mist | ضباب خفيف | 薄雾 |
+model | نموذج / عارض | 模型 / 范文 / 模特 |
+moment | لحظة | 片刻 |
+monsoon | الرياح الموسمية | 季风 / 雨季 | 🌧️
+motion | حركة | 运动 |
+muscle | عضلة | 肌肉 | 💪
+mysterious | غامض | 神秘的 |
+name | اسم | 名字 |
+natural | طبيعي | 自然的 |
+necessary | ضروري | 必要的 |
+negative | سلبي / منفي | 消极的 / 否定的 |
+newsletter | نشرة إخبارية | 通讯 / 简报 |
+nice | لطيف / جميل | 好的 / 不错的 |
+nobody | لا أحد | 没有人 |
+normal | عادي | 正常的 |
+north | الشمال | 北 |
+north-west | الشمال الغربي | 西北 |
+northern | شمالي | 北部的 |
+note | ملاحظة | 笔记 / 便条 | 📝
+notice | يلاحظ | 注意到 |
+noun | اسم | 名词 |
+nothing | لا شيء | 没有什么 |
+off-topic | خارج الموضوع | 跑题的 |
+offer | يعرض / عرض | 提供 / 提议 |
+office | مكتب (عمل) | 办公室 |
+olympic | أولمبي | 奥林匹克的 |
+once | مرّة واحدة | 一次 |
+online | عبر الإنترنت | 在线 |
+opinion | رأي | 意见 / 看法 |
+opposite | عكس / مقابل | 相反 / 对面 |
+order | ترتيب / طلب | 顺序 / 点餐 |
+organised | منظّم | 有条理的 |
+outdoor | في الهواء الطلق | 户外的 |
+page | صفحة | 页 | 📄
+pair | زوج / ثنائي | 一对 / 两人一组 |
+pale | شاحب / فاتح | 浅色的 / 苍白的 |
+palm | نخلة / كفّ اليد | 棕榈 / 手掌 | 🌴
+paper | ورق | 纸 | 📄
+part | جزء | 部分 |
+partner | شريك / زميل | 搭档 | 🤝
+passport | جواز سفر | 护照 | 🛂
+past | الماضي | 过去 |
+pause | وقفة / يتوقّف | 暂停 | ⏸️
+personal | شخصي | 个人的 |
+persuade | يُقنع | 说服 |
+phrase | عبارة | 短语 |
+picture | صورة / رسمة | 图片 / 照片 | 🖼️
+piece | قطعة | 一块 / 一片 |
+pillow | وسادة | 枕头 |
+pitch | عرض تقديمي / درجة الصوت | 推介 / 音高 |
+place | مكان | 地方 |
+planner | مخطّط (أجندة) | 计划表 |
+plant | نبات / يزرع | 植物 / 种植 | 🌱
+plate | صحن | 盘子 |
+platform | منصّة / رصيف | 平台 / 站台 |
+plural | جمع | 复数 |
+pocket | جيب | 口袋 |
+point | نقطة / يشير | 点 / 要点 |
+position | موقع / وضعية | 位置 / 姿势 |
+positive | إيجابي | 积极的 / 肯定的 |
+predict | يتنبّأ | 预测 |
+preposition | حرف جرّ | 介词 |
+primary | أساسي / ابتدائي | 主要的 / 初级的 |
+produce | ينتج | 生产 / 制作 |
+product | منتج | 产品 |
+professional | محترف | 专业的 |
+programme | برنامج | 节目 / 计划 |
+progress | تقدّم | 进步 |
+prompt | تلميح / موجّه | 提示 |
+proof | دليل / إثبات | 证明 |
+property | ملكية / خاصّية | 财产 / 属性 |
+purpose | غرض / هدف | 目的 |
+push | يدفع | 推 |
+pyramid | هرم | 金字塔 |

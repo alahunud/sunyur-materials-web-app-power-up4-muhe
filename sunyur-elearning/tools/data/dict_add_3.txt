@@ -1,0 +1,197 @@
+quantity | كمّية | 数量 |
+quick | سريع | 快的 |
+quickly | بسرعة | 快速地 |
+quiz | اختبار قصير | 小测验 |
+rang | رنّ (ماضي ring) | 响了（ring 的过去式） |
+reach | يصل إلى / يمدّ يده | 到达 / 够到 |
+react | يتفاعل | 做出反应 |
+reaction | ردّ فعل | 反应 |
+real | حقيقي | 真的 / 真正的 |
+reason | سبب | 原因 |
+receptionist | موظّف استقبال | 接待员 |
+recover | يتعافى | 恢复 |
+regular | منتظم / عادي | 有规律的 / 规则的 |
+remind | يذكّر | 提醒 |
+remove | يُزيل | 移除 |
+report | تقرير | 报告 |
+reporter | مراسل | 记者 |
+request | طلب | 请求 |
+respond | يردّ | 回应 |
+rest | راحة / بقية | 休息 / 其余 |
+result | نتيجة | 结果 |
+retell | يعيد سرد | 复述 |
+role | دور | 角色 |
+role-play | لعب الأدوار | 角色扮演 | 🎭
+roof | سقف | 屋顶 |
+rope | حبل | 绳子 |
+rule | قاعدة | 规则 |
+safety | سلامة | 安全 |
+sample | عيّنة | 样本 |
+sang | غنّى (ماضي sing) | 唱了（sing 的过去式） |
+scarf | وشاح | 围巾 | 🧣
+scooter | سكوتر | 踏板车 | 🛴
+scream | يصرخ | 尖叫 |
+score | نتيجة / درجة | 分数 / 得分 |
+seasonal | موسمي | 季节性的 |
+secondary | ثانوي | 次要的 / 中学的 |
+senior | كبير / أقدم | 资深的 / 年长的 |
+sense | حاسّة / معنى | 感觉 / 意义 |
+sensible | عاقل / معقول | 明智的 |
+sent | أرسل (ماضي send) | 发送了（send 的过去式） |
+sequence | تسلسل | 顺序 |
+shake | يهزّ | 摇 |
+sheep | خروف | 羊 | 🐑
+shelf | رفّ | 架子 |
+shirt | قميص | 衬衫 | 👕
+side | جانب | 旁边 / 侧面 |
+sign | علامة / لافتة | 标志 / 牌子 |
+singular | مفرد | 单数 |
+sit | يجلس | 坐 |
+size | حجم / مقاس | 大小 / 尺寸 |
+skateboarder | متزلّج على لوح | 滑板手 | 🛹
+skill | مهارة | 技能 |
+snowman | رجل الثلج | 雪人 | ⛄
+social | اجتماعي | 社交的 / 社会的 |
+sofa | أريكة | 沙发 | 🛋️
+somebody | شخص ما | 某人 |
+someone | شخص ما | 某人 |
+something | شيء ما | 某事 / 某物 |
+song | أغنية | 歌曲 | 🎵
+sort | يصنّف / نوع | 分类 / 种类 |
+sound | صوت | 声音 | 🔊
+soup | حساء | 汤 | 🍲
+space | مسافة / فضاء | 空间 / 空格 |
+special | خاصّ | 特别的 |
+specific | محدّد | 具体的 |
+speed | سرعة | 速度 |
+splash | رذاذ / يتناثر | 溅起 |
+spot | بقعة / مكان / يلمح | 地点 / 斑点 / 发现 |
+squirrel | سنجاب | 松鼠 | 🐿️
+stall | كشك / بسطة | 摊位 |
+stand | يقف | 站 |
+steam | بخار | 蒸汽 |
+step | خطوة | 步 / 步骤 |
+stir | يحرّك | 搅拌 |
+storybook | كتاب قصص | 故事书 | 📚
+stress | ضغط / نبرة | 压力 / 重音 |
+strict | صارم | 严格的 |
+stripe | خطّ / شريط | 条纹 |
+stupid | غبي | 愚蠢的 |
+success | نجاح | 成功 |
+such | مثل / هكذا | 这样的 |
+sudden | مفاجئ | 突然的 |
+sugar | سكّر | 糖 |
+suggest | يقترح | 建议 |
+summarise | يلخّص | 总结 |
+sum | مجموع | 总和 |
+sunnier | أكثر إشراقًا | 更晴朗的 |
+sure | متأكّد | 确定的 |
+survey | استطلاع | 调查 | 📋
+swam | سبح (ماضي swim) | 游了（swim 的过去式） |
+swap | يتبادل | 交换 |
+sweet | حلو | 甜的 |
+swimmer | سبّاح | 游泳者 | 🏊
+system | نظام | 系统 |
+table | طاولة / جدول | 桌子 / 表格 |
+tablet | جهاز لوحي | 平板电脑 |
+tail | ذيل | 尾巴 |
+talent | موهبة | 才能 |
+talk | يتحدّث / حديث | 说话 / 演讲 |
+task | مهمّة | 任务 |
+taught | علّم (ماضي teach) | 教了（teach 的过去式） |
+teal | أزرق مخضرّ | 蓝绿色 |
+teen | مراهق | 青少年 |
+teeth | أسنان | 牙齿 | 🦷
+tense | زمن (قواعد) | 时态 |
+tenth | العاشر | 第十 |
+terrible | فظيع | 糟糕的 |
+test | اختبار | 测试 |
+text | نصّ | 文本 |
+theatre | مسرح | 剧院 | 🎭
+thing | شيء | 东西 |
+tick | علامة صح | 勾 / 打勾 | ✔️
+tidy | مرتّب | 整洁的 |
+timeline | جدول زمني | 时间线 |
+tin | علبة معدنية | 罐头 |
+tiny | صغير جدًا | 极小的 |
+tonight | الليلة | 今晚 | 🌙
+topic | موضوع | 主题 |
+touch | يلمس | 触摸 |
+tour | جولة | 旅行 / 巡演 |
+trainers | حذاء رياضي | 运动鞋 | 👟
+trap | فخّ | 陷阱 |
+tree | شجرة | 树 | 🌳
+triangle | مثلّث | 三角形 | 🔺
+trick | حيلة / خدعة | 把戏 / 技巧 |
+trip | رحلة | 旅行 |
+tropical | استوائي | 热带的 |
+truck | شاحنة | 卡车 | 🚚
+turn | يدور / دور | 转 / 轮到 |
+tutorial | درس تعليمي | 教程 |
+twice | مرّتين | 两次 |
+twin | توأم | 双胞胎 |
+uncountable | غير معدود | 不可数的 |
+union | اتّحاد | 联盟 / 联合 |
+university | جامعة | 大学 | 🎓
+upon | على | 在……之上 |
+version | نسخة | 版本 |
+vehicle | مركبة | 车辆 |
+video | فيديو | 视频 | 📹
+villager | قروي | 村民 |
+vine | كرمة / نبات متسلّق | 藤蔓 |
+violet | بنفسجي | 紫罗兰色 |
+visitor | زائر | 游客 / 访客 |
+voice | صوت | 声音 / 嗓音 |
+vowel | حرف علّة (صائت) | 元音 |
+wake | يستيقظ | 醒来 |
+wake up | يستيقظ | 起床 | ⏰
+wall | جدار | 墙 |
+wallet | محفظة | 钱包 |
+way | طريقة / طريق | 方式 / 道路 |
+weak | ضعيف | 弱的 |
+wear | يرتدي | 穿 |
+went | ذهب (ماضي go) | 去了（go 的过去式） |
+whole | كامل / كلّ | 整个的 |
+wild | بريّ | 野生的 |
+wire | سلك | 电线 |
+wish | يتمنّى / أمنية | 希望 / 愿望 |
+wishlist | قائمة أمنيات | 心愿单 |
+witness | شاهد | 目击者 |
+woke | استيقظ (ماضي wake) | 醒了（wake 的过去式） |
+wooden | خشبي | 木制的 |
+world | عالم | 世界 | 🌍
+wore | ارتدى (ماضي wear) | 穿了（wear 的过去式） |
+writer | كاتب | 作家 |
+written | مكتوب | 写好的 |
+wrote | كتب (ماضي write) | 写了（write 的过去式） |
+yoghurt | زبادي | 酸奶 |
+youngest | الأصغر سنًّا | 最年轻的 |
+yourself | نفسك | 你自己 |
+ourselves | أنفسنا | 我们自己 |
+zero | صفر | 零 |
+entry | مدخل / إدخال | 条目 / 入口 |
+glossary | مسرد المصطلحات | 词汇表 | 📖
+checkpoint | نقطة تفتيش / مراجعة | 检查点 |
+confirmation | تأكيد | 确认 |
+ability | قدرة | 能力 |
+gulf | خليج | 海湾 |
+CMYK | نظام ألوان الطباعة (CMYK) | CMYK 印刷四色模式 | 🖨️
+RGB | نظام ألوان الشاشة (RGB) | RGB 屏幕三原色模式 | 🖥️
+Wi-Fi | واي فاي | 无线网络 | 📶
+Langkawi | لنكاوي | 兰卡威 | 🏝️
+Penang | بينانج | 槟城 |
+Kuala Lumpur | كوالالمبور | 吉隆坡 | 🏙️
+Petronas Towers | برجا بتروناس | 双子塔（国油双峰塔） | 🏙️
+Borneo | بورنيو | 婆罗洲 |
+Sumatra | سومطرة | 苏门答腊 |
+Melbourne | ملبورن | 墨尔本 |
+Harbin | هاربين | 哈尔滨 | ❄️
+Munich | ميونخ | 慕尼黑 |
+Cairo | القاهرة | 开罗 |
+Grodno | غرودنو | 格罗德诺 |
+Malay | الملايو / الملايوية | 马来人 / 马来语 |
+Soviet | سوفيتي | 苏联的 |
+American | أمريكي | 美国的 / 美国人 |
+Diversicus | ديفرسيكس (السيرك في دورتنا) | Diversicus（我们课程里的马戏团） | 🎪
+Sky Bridge | جسر السماء (لنكاوي) | 天空之桥（兰卡威） | 🌉
+Skybridge | جسر السماء (لنكاوي) | 天空之桥（兰卡威） | 🌉
