@@ -20,13 +20,3 @@ Thumbs.db
 *.p12
 credentials*
 secrets*
-
-# Homework answers: anyone can read a public repository, students too
-/sunyur-elearning/tools/pdf/data/u[0-9]*.js
-/sunyur-elearning/tools/pdf/data/models.js
-sample_hw.js
-keys_*.pdf
-keys_*.jpg
-meta_keys.json
-*_source.zip
-teacher-only/

@@ -1,7 +1,7 @@
 /* Course map and objectives (Weeks 5-12) and the updated app guide (12 weeks). Output: work/pdf_out/pdf/plans/Course_Map_and_Objectives_Weeks_5-12.pdf, pdf/guide/Murphy_App_Guide.pdf */
 const fs = require('fs'), path = require('path');
 const { loadSY } = require('../load_content.js');
-const { ROOT, esc, header, docHTML, teacherData } = require('./lib.js');
+const { ROOT, esc, header, docHTML } = require('./lib.js');
 const { openRenderer } = require('./render.js');
 const OUT = path.join(ROOT, 'work', 'pdf_out');
 
@@ -45,7 +45,7 @@ const wrap = (body, title) => docHTML(body, title).replace('</style>', DOC_CSS +
   /* ── Course map and objectives, Weeks 5–12 ── */
   let sections = '';
   for (let wk = 5; wk <= 12; wk++) {
-    const data = teacherData('u' + wk); const u = SY.units[wk - 1];
+    const data = require(`./data/u${wk}.js`); const u = SY.units[wk - 1];
     sections += `<h2 class="wk">Week ${wk} · ${esc(u.title.en)}</h2><div class="wkd">${esc(u.tagline.en)} <b>Books:</b> ${esc(BOOKS[wk])}.</div>
     <table class="om"><thead><tr><th>Lesson</th><th>Focus</th><th>Objectives (Murphy can ...)</th></tr></thead><tbody>${data.map(d => { const l = u.lessons.find(x => x.id === d.lesson); return `<tr><td class="l"><b>${d.id}</b><small>${l.mins}'</small></td><td class="f"><b>${esc(l.title.en)}</b><small>${esc(l.focus.en)}</small></td><td><ul>${d.plan.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ul></td></tr>`; }).join('')}</tbody></table>`;
   }

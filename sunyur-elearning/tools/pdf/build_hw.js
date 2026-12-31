@@ -1,7 +1,7 @@
 /* Render the 40 homework sheets (Weeks 5-12) + the pack. Output: work/pdf_out/pdf/hw/*.pdf and work/pdf_out/meta_hw.json */
 const fs = require('fs'), path = require('path');
 const { loadSY } = require('../load_content.js');
-const { homeworkHTML, docHTML, ROOT, teacherData } = require('./lib.js');
+const { homeworkHTML, docHTML, ROOT } = require('./lib.js');
 const { openRenderer } = require('./render.js');
 const OUT = path.join(ROOT, 'work', 'pdf_out');
 const slug = s => String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -12,7 +12,7 @@ const slug = s => String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '')
   const r = await openRenderer();
   const meta = []; const all = [];
   for (let wk = 5; wk <= 12; wk++) {
-    const data = teacherData('u' + wk);
+    const data = require(`./data/u${wk}.js`);
     const unit = SY.units[wk - 1].title.en;
     for (const sh of data) {
       const html = homeworkHTML(sh.hw ? { id: sh.id, ...sh.hw } : sh, unit, wk);

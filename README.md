@@ -38,6 +38,5 @@ Murphy studies graphic design, so the course treats English like a design studio
 
 ## Left out on purpose
 
-- **Homework answers.** Anyone can read a public repository, students too.
 - **Anything a script can make again:** built pages, the kit's zip file, scratch files, and the 340 MB speech model behind the recordings.
-- **Keys and passwords.** Neither project uses any, and [.gitignore](.gitignore) keeps such files out.
+- **Passwords and access keys.** Neither project uses any, and [.gitignore](.gitignore) keeps such files out.

@@ -1,6 +1,6 @@
 /* Shared pieces for the printable PDFs (HTML rendered by Chromium): styles, header band, task renderers.
    The look follows the existing Murphy PDFs: Bricolage Grotesque + Atkinson Hyperlegible Next, mandala logo, tick band. */
-const fs = require('fs'), path = require('path');
+const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const FONTS = path.join(__dirname, 'fonts');
 
@@ -128,12 +128,4 @@ function homeworkHTML(sheet, unitTitle, wk) {
 const docHTML = (body, title) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>${FONTCSS()}<style>${CSS}</style></head><body>${body}</body></html>`;
 const footerTpl = left => `<div style="width:100%;font-size:6.5pt;color:#6b4a38;padding:0 13mm;display:flex;justify-content:space-between;font-family:Helvetica,Arial,sans-serif"><span>${esc(left)}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`;
 
-/* Worksheet texts for Weeks 5-12: data/u5.js … u12.js and data/models.js. They hold the answers, so the public repository comes without them. */
-function teacherData(name) {
-  const f = path.join(__dirname, 'data', name + '.js');
-  if (fs.existsSync(f)) return require(f);
-  console.error(`Missing: ${path.relative(ROOT, f)}\nThe worksheet texts contain the answers, so they are kept out of the repository. Copy the teacher's files into tools/pdf/data/ and run this again.`);
-  process.exit(1);
-}
-
-module.exports = { ROOT, teacherData, esc, blanks, shuffle, LOGO, CSS, FONTCSS, header, T, keyFor, homeworkHTML, docHTML, footerTpl };
+module.exports = { ROOT, esc, blanks, shuffle, LOGO, CSS, FONTCSS, header, T, keyFor, homeworkHTML, docHTML, footerTpl };

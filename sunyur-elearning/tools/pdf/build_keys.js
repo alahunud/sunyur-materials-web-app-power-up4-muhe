@@ -1,10 +1,11 @@
 /* Teacher answer keys for the 40 homework sheets of Weeks 5-12 (same look as the Week 1-4 keys).
-   Output: work/pdf_out/pdf/keys/keys_5-12.pdf + work/pdf_out/thumb/keys_5-12.jpg + meta_keys.json */
+   Output: work/pdf_out/pdf/keys/keys_5-12.pdf + work/pdf_out/thumb/keys_5-12.jpg + meta_keys.json,
+   and copies of the PDF and its picture in teacher-keys/ (the Teacher Keys page) */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const { chromium } = require('playwright');
-const { ROOT, esc, CSS, header, keyFor, docHTML, teacherData } = require('./lib.js');
+const { ROOT, esc, CSS, header, keyFor, docHTML } = require('./lib.js');
 const { openRenderer, TMP } = require('./render.js');
-const MODELS = teacherData('models');
+const MODELS = require('./data/models.js');
 const OUT = path.join(ROOT, 'work', 'pdf_out');
 
 const KCSS = `
@@ -39,7 +40,7 @@ function cardHTML(s) {
 }
 
 (async () => {
-  const sheets = []; for (let u = 5; u <= 12; u++) teacherData('u' + u).forEach(s => sheets.push(s));
+  const sheets = []; for (let u = 5; u <= 12; u++) require(`./data/u${u}.js`).forEach(s => sheets.push(s));
   const cards = sheets.map(cardHTML);
   const wrapCss = css => css + KCSS;
   // 1) measure each card at natural size, then pack into pages
@@ -70,5 +71,6 @@ function cardHTML(s) {
   // 3) thumbnail of the first page (same size as the other document thumbs)
   fs.mkdirSync(path.join(OUT, 'thumb'), { recursive: true });
   cp.execFileSync('pdftoppm', ['-f', '1', '-l', '1', '-jpeg', '-jpegopt', 'quality=82', '-scale-to-x', '315', '-scale-to-y', '445', '-singlefile', path.join(OUT, 'pdf/keys/keys_5-12.pdf'), path.join(OUT, 'thumb/keys_5-12')]);
+  for (const [from, to] of [['pdf/keys/keys_5-12.pdf', 'pdf/keys_5-12.pdf'], ['thumb/keys_5-12.jpg', 'thumb/keys_5-12.jpg']]) fs.copyFileSync(path.join(OUT, from), path.join(ROOT, 'teacher-keys', to));
   fs.writeFileSync(path.join(OUT, 'meta_keys.json'), JSON.stringify({ pages: pages.length, perPage: pages.map(p => p.length), zoom: fit.map(x => x.z) }));
 })();

@@ -1,7 +1,7 @@
 /* Lesson plans Weeks 5-12: one PDF per week (5 pages), plus the pack of 40. Output: work/pdf_out/pdf/plans/*.pdf, meta_plans.json */
 const fs = require('fs'), path = require('path');
 const { loadSY } = require('../load_content.js');
-const { ROOT, teacherData } = require('./lib.js');
+const { ROOT } = require('./lib.js');
 const { planHTML, wrap } = require('./plan.js');
 const { openRenderer } = require('./render.js');
 const OUT = path.join(ROOT, 'work', 'pdf_out');
@@ -12,7 +12,7 @@ const OUT = path.join(ROOT, 'work', 'pdf_out');
   const only = process.argv[2] ? +process.argv[2] : 0;
   const r = await openRenderer(); const meta = []; const all = [];
   for (let wk = 5; wk <= 12; wk++) {
-    const data = teacherData('u' + wk); const unit = SY.units[wk - 1];
+    const data = require(`./data/u${wk}.js`); const unit = SY.units[wk - 1];
     const pages = [];
     data.forEach((d, i) => {
       const lesson = unit.lessons.find(x => x.id === d.lesson);

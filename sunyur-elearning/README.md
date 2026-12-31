@@ -27,6 +27,7 @@ Then open http://127.0.0.1:8765 in a browser.
 | `src/manifest.json` | The order in which those files are put together |
 | `assets/` | Everything the page loads: 89 photos, 190 recordings, 85 PDFs with small previews, the translator's dictionary and the Brawl Bits game |
 | `tools/` | Scripts that build, check and test the app, and make recordings and PDFs |
+| `teacher-keys/` | For the teacher: the answers to all 60 homework sheets, `pdf/keys.pdf` for Weeks 1 to 4 and `pdf/keys_5-12.pdf` for Weeks 5 to 12, with the private page that offers them. Murphy's app has no link to them |
 | `PLAN.md` | The plan for Weeks 5 to 12 |
 | `Murphy_Feelings_in_Colour_Homework.pdf` | Extra homework: 40 words for feelings, each with three colours to choose from |
 | `work/` | Scratch files. Never saved to the repository |
@@ -71,7 +72,7 @@ The first command lists what is missing, the next two record it, and the last on
 
 The scripts are in `tools/pdf/`: `build_hw.js` (homework), `build_plans.js` (lesson plans), `build_docs.js` (course map and app guide), `build_speak.js` (speaking packs and cue cards), `build_keys.js` (answer keys) and `build_emotions.js` (Feelings in Colour). After all of them, `finish.js` puts the finished PDFs into `assets/pdf/` and updates the app's list of documents. They need Playwright and `pdftoppm`.
 
-All but `build_speak.js` and `build_emotions.js` also need the teacher's worksheet texts, `u5.js` to `u12.js` and `models.js`, in `tools/pdf/data/`. Those texts contain the answers, so they are not in this repository. The finished student sheets are, in `assets/pdf/hw/`.
+The worksheet texts for Weeks 5 to 12 are in `tools/pdf/data/`: `u5.js` to `u12.js` hold the tasks with their answers, and `models.js` holds the model answers for open tasks. `build_keys.js` also puts the new answer key into `teacher-keys/`. Weeks 1 to 4 are here only as finished PDFs.
 
 New words for the translator: add lines to `tools/data/dict_add_3.txt`, then run `python3 tools/dict_merge.py` (needs `pip install pypinyin`).
 
