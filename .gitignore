@@ -12,6 +12,7 @@ Thumbs.db
 /sunyur-elearning/assets/hoverdeck/
 /hoverdeck-kit/HoverDeck_Kit.zip
 /hoverdeck-kit/handover/site/
+/sunyur-elearning/next-student/site/
 
 # Secrets: never saved
 .env

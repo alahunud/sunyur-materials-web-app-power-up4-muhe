@@ -1,9 +1,10 @@
-/* Lesson-plan page (one per lesson) in the Murphy look. The stage table is built from the real lesson blocks in src/content. */
+/* Lesson-plan page (one per lesson). The stage table is built from the real lesson blocks in src/content. */
 const { esc, header, CSS, docHTML } = require('./lib.js');
+const { C } = require('../course.js');
 
 const STAGE = { warm: 'Warm-up', listen: 'Listen', read: 'Read', vocab: 'Vocabulary', grammar: 'Grammar spotlight', practice: 'Practice', produce: 'Your turn', mission: 'Mission', sounds: 'Sounds and spelling', check: 'Checkpoint', culture: 'Culture', science: 'Science link' };
 const WEIGHT = { warm: 8, listen: 10, read: 12, vocab: 10, grammar: 10, practice: 12, produce: 10, mission: 12, sounds: 8, check: 12, culture: 8, science: 8 };
-const EXLABEL = { 't.listen': 'Listening', 't.grammar': 'Grammar practice', 't.vocab': 'Vocabulary practice', 't.words': 'Word order', 't.write': 'Writing', 't.time': 'Clock practice', 't.comp': 'Check your understanding', 't.b1': 'B1 challenge', 't.sounds': 'Listen and choose', 't.rules': 'Rules', 't.seq': 'Put it in order', 't.mind': 'Mind map', 't.check': 'Unit checkpoint', 't.review': 'Mixed review', 't.exam': 'Exam practice', 't.warm': 'Think first' };
+const EXLABEL = { 't.listen': 'Listening', 't.grammar': 'Grammar practice', 't.vocab': 'Vocabulary practice', 't.words': 'Word order', 't.write': 'Writing', 't.time': 'Clock practice', 't.comp': 'Check your understanding', 't.b1': `${C.goal} challenge`, 't.sounds': 'Listen and choose', 't.rules': 'Rules', 't.seq': 'Put it in order', 't.mind': 'Mind map', 't.check': 'Unit checkpoint', 't.review': 'Mixed review', 't.exam': 'Exam practice', 't.warm': 'Think first' };
 
 function minutes(stages, total) {
   const w = stages.map(s => WEIGHT[s.k] || 10); const sum = w.reduce((a, b) => a + b, 0);
@@ -28,7 +29,7 @@ function bullets(stage, SY, tk) {
       case 'ex': out.push(`${EXLABEL[b.title] || b.title}: ${b.items.length} item${b.items.length === 1 ? '' : 's'}`); break;
       case 'speak': { if (b.prompt) out.push(`Pair speaking: ${b.prompt}`); const so = SY.speak.lesson[b.solo]; if (so) out.push(`Speaking (solo recorder): ${so.p}`); break; }
       case 'table': out.push(`Model table: ${b.title || 'reference'}`); break;
-      case 'tourbook': out.push('Tour Book: pages written so far'); break;
+      case 'tourbook': out.push(`${C.book}: pages written so far`); break;
       case 'rubric': out.push('Self-check with the presentation rubric'); break;
       case 'gallery': out.push('Photo gallery: look and name'); break;
       default: break;
@@ -74,21 +75,21 @@ function planHTML(L, ctx) {
   const sp = SY.speak.lesson[l.id];
   const spk = sp ? `<div class="card sp c-teal"><h3 class="ch">Speaking task (solo or with the teacher)</h3><b class="q">${esc(sp.p)}</b><div class="fr">Starters: ${sp.f.map(esc).join(' · ')}</div><div style="margin-top:.2em"><i>Model: ${esc(sp.m)}</i></div></div>` : '';
   const cueBox = cue
-    ? `<div class="card c-amber"><h3 class="ch">Cue-card conversation · Speak Studio › Cue cards</h3><p><b>${esc(cue.title)}</b> · ${esc(cue.lvl)} · ${cue.steps.length} steps · about ${cue.min} min</p><p class="sm" style="color:var(--ink)">${esc(cue.goal)} No recording: Murphy and the teacher each hold one card.</p></div>`
+    ? `<div class="card c-amber"><h3 class="ch">Cue-card conversation · Speak Studio › Cue cards</h3><p><b>${esc(cue.title)}</b> · ${esc(cue.lvl)} · ${cue.steps.length} steps · about ${cue.min} min</p><p class="sm" style="color:var(--ink)">${esc(cue.goal)} No recording: ${C.name} and the teacher each hold one card.</p></div>`
     : `<div class="card c-amber"><h3 class="ch">Speak Studio › Quick questions</h3><ul>${quick.map(q => `<li><b>${esc(q.q)}</b> <span class="sm" style="color:var(--ink)">Follow-up: ${esc(q.fu)}</span></li>`).join('')}</ul></div>`;
   const sub = l.focus.en;
   return `<div class="sheet">${header({ kind: 'Lesson plan', right: `Week ${wk} · Lesson ${no}`, rightSub: unitTitle })}
   <h1 class="t">${esc(l.title.en)}</h1><div class="sub">${esc(sub)}</div>
-  <div class="chips"><span class="c1">Week ${wk} · ${esc(unitTitle)}</span><span class="c2">Lesson ${no}</span><span class="c3">${l.mins} minutes</span><span>A2 → B1</span><span class="c4">Homework ${no}</span></div>
+  <div class="chips"><span class="c1">Week ${wk} · ${esc(unitTitle)}</span><span class="c2">Lesson ${no}</span><span class="c3">${l.mins} minutes</span><span>${C.now} → ${C.goal}</span><span class="c4">Homework ${no}</span></div>
   <div class="grid2">
-    <div class="col2"><div class="card ob c-amber"><h3 class="ch">Lesson objectives</h3><p>By the end Murphy can:</p><ul>${plan.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
+    <div class="col2"><div class="card ob c-amber"><h3 class="ch">Lesson objectives</h3><p>By the end ${C.name} can:</p><ul>${plan.obj.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
       <div class="card"><h3 class="ch">Key language</h3><ul>${plan.key.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div></div>
     <div class="col2"><div class="card c-teal"><h3 class="ch">Think harder</h3><p>${esc(plan.think)}</p></div>
       <div class="card"><h3 class="ch">Materials</h3><ul><li>The app: Course › Week ${wk} › Lesson ${no}</li><li>Audio on, headphones, a microphone if possible</li><li>Translator and Phrasebook for support</li></ul></div></div>
   </div>
   <table class="st"><thead><tr><th>Stage</th><th style="text-align:right">Time</th><th>What happens in the app</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="grid2"><div class="card c-peach"><h3 class="ch">Support</h3><p>${esc(plan.support)}</p></div><div class="card c-teal"><h3 class="ch">Exit ticket</h3><p>${esc(plan.exit)}</p></div></div>
-  <div class="grid2"><div class="card c-pink"><h3 class="ch">Stretch (B1)</h3><p>${esc(plan.stretch)}</p></div><div class="card"><h3 class="ch">Homework</h3><p>Sheet ${no}: ${esc(hw.title)}</p><p class="sm">${esc(hw.sub)}</p></div></div>
+  <div class="grid2"><div class="card c-pink"><h3 class="ch">Stretch (${C.goal})</h3><p>${esc(plan.stretch)}</p></div><div class="card"><h3 class="ch">Homework</h3><p>Sheet ${no}: ${esc(hw.title)}</p><p class="sm">${esc(hw.sub)}</p></div></div>
   ${spk}<div style="height:.7em"></div>${cueBox}<div style="height:.7em"></div>
   <div class="card notes"><h3 class="ch">Notes after the lesson</h3><div class="ln"></div><div class="ln"></div></div>
   </div>`;

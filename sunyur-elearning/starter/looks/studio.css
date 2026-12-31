@@ -1,0 +1,33 @@
+/* LOOK Studio: tomato red, amber and teal on warm paper, with dark brown ink. The colours of the first course. */
+
+/* THE LOOK. Change the colours here and nowhere else: the app, the welcome screen, the PDFs and the stickers all use this list.
+   Write every colour as # and six characters. Keep the names. tools/check_look.js says where a text is hard to read:
+   4.5 to 1 for text, 3 to 1 for large text and icons. */
+
+/* light, and always the welcome screen */
+:root,.splash{
+  --bg:#fff3e0; --bg2:#ffe8cc; --card:#fffdf8; --card2:#ffefd8; --line:#ecd3b0; --line2:#d9b98d;
+  --ink:#2a130c; --hard:#2a130c;
+  --fg:#2a130c; --fg2:#5b3a2b; --mut:#86654f;
+  --amber:#ffb627; --orange:#ff8a1f; --verm:#ff4b2b; --brick:#c9341a; --teal:#12b8a2; --jade:#0e6b5e; --cream:#fff0c9;
+  --amber-t:#a24a00; --orange-t:#b3480a; --verm-t:#c8260c; --teal-t:#0a7566;
+  --on-accent:#2a130c; --on-dark:#fff4e2;
+  --on-ink:var(--on-dark); --on-ok:#fff; --on-rec:#fff6ef;
+  --ok:#0d8a6b; --ok-bg:#d3f5ea; --bad:#d13a1b; --bad-bg:#ffdcd2; --hint-bg:#fff0c4;
+  --c1:#ff8a1f; --c2:#12b8a2; --c3:#ff4b2b; --c4:#ffb627; --track:#f1ddc0;
+  --s1:#ffd9b0; --s2:#bdeee4; --s3:#ffc5b8; --s4:#ffe7a8;
+  --shadow:0 14px 30px -16px rgba(120,50,10,.35);
+}
+
+/* dark: the studio at night */
+:root[data-theme="dark"]{
+  --bg:#1d130f; --bg2:#281a14; --card:#2f201a; --card2:#3a281f; --line:#4a3226; --line2:#6a4a38;
+  --ink:#fff0dc; --hard:#0f0806;
+  --fg:#fff0dc; --fg2:#e6cdb3; --mut:#d8bba4;
+  --amber-t:#ffc65c; --orange-t:#ffa35a; --verm-t:#ffab92; --teal-t:#52e0c8;
+  --on-ink:var(--on-accent); --on-ok:var(--on-accent); --on-rec:var(--on-accent);
+  --ok:#4ad6ae; --ok-bg:#12382f; --bad:#ff8a6b; --bad-bg:#4a1e14; --hint-bg:#43301a;
+  --track:#3e2b20;
+  --s1:#5a3a24; --s2:#1c4a42; --s3:#5a2a20; --s4:#5a4620;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.75);
+}

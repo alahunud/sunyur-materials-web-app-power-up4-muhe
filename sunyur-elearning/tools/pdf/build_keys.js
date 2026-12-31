@@ -1,12 +1,13 @@
-/* Teacher answer keys for the 40 homework sheets of Weeks 5-12 (same look as the Week 1-4 keys).
-   Output: work/pdf_out/pdf/keys/keys_5-12.pdf + work/pdf_out/thumb/keys_5-12.jpg + meta_keys.json,
+/* Teacher answer keys for the homework sheets.
+   Output: work/pdf_out/pdf/keys/<name>.pdf + work/pdf_out/thumb/<name>.jpg + meta_keys.json (the name is SY.course.keys, or keys),
    and copies of the PDF and its picture in teacher-keys/ (the Teacher Keys page) */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const { chromium } = require('playwright');
 const { ROOT, esc, CSS, header, keyFor, docHTML } = require('./lib.js');
+const { C, sheets: weeks, span } = require('../course.js');
 const { openRenderer, TMP } = require('./render.js');
 const MODELS = require('./data/models.js');
-const OUT = path.join(ROOT, 'work', 'pdf_out');
+const OUT = path.join(ROOT, 'work', 'pdf_out'), KEYS = C.keys || 'keys';
 
 const KCSS = `
 .kt{font:800 2.55em/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;margin:.05em 0 .05em}
@@ -40,7 +41,7 @@ function cardHTML(s) {
 }
 
 (async () => {
-  const sheets = []; for (let u = 5; u <= 12; u++) require(`./data/u${u}.js`).forEach(s => sheets.push(s));
+  const sheets = []; for (const u of weeks) require(`./data/u${u}.js`).forEach(s => sheets.push(s));
   const cards = sheets.map(cardHTML);
   const wrapCss = css => css + KCSS;
   // 1) measure each card at natural size, then pack into pages
@@ -61,16 +62,16 @@ function cardHTML(s) {
   if (cur.length) pages.push(cur);
   console.log('cards', cards.length, 'pages', pages.length, 'per page', pages.map(p => p.length).join(','));
   // 2) build the pages
-  const hd = header({ kind: 'Teacher keys', right: 'Homework 5.1 to 12.5', rightSub: 'Teacher only' });
-  const html = pages.map((p, k) => `<div class="sheet">${hd}${k === 0 ? `<h1 class="kt">Homework <i>answer keys</i></h1><div class="kcap">Teacher copy for Weeks 5 to 12. Open tasks show one model answer, not the only answer.</div>` : ''}${p.map(i => cards[i]).join('')}</div>`).join('');
+  const hd = header({ kind: 'Teacher keys', right: `Homework ${sheets[0].id} to ${sheets[sheets.length - 1].id}`, rightSub: 'Teacher only' });
+  const html = pages.map((p, k) => `<div class="sheet">${hd}${k === 0 ? `<h1 class="kt">Homework <i>answer keys</i></h1><div class="kcap">Teacher copy for ${span()}. Open tasks show one model answer, not the only answer.</div>` : ''}${p.map(i => cards[i]).join('')}</div>`).join('');
   const r = await openRenderer();
-  const fit = await r.pdf(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Homework answer keys Weeks 5-12</title>${require('./lib.js').FONTCSS()}<style>${wrapCss(CSS)}</style></head><body>${html}</body></html>`,
-    path.join(OUT, 'pdf/keys/keys_5-12.pdf'), { footer: 'Sunyur e-Learning · Teacher keys · Weeks 5–12', maxZoom: 1.0 });
+  const fit = await r.pdf(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Homework answer keys ${span('-')}</title>${require('./lib.js').FONTCSS()}<style>${wrapCss(CSS)}</style></head><body>${html}</body></html>`,
+    path.join(OUT, `pdf/keys/${KEYS}.pdf`), { footer: `Sunyur e-Learning · Teacher keys · ${span('–')}`, maxZoom: 1.0 });
   await r.close();
   console.log('zoom per page', fit.map(x => x.z).join(' '), '| tight:', fit.filter(x => x.z < 0.85).length);
   // 3) thumbnail of the first page (same size as the other document thumbs)
   fs.mkdirSync(path.join(OUT, 'thumb'), { recursive: true });
-  cp.execFileSync('pdftoppm', ['-f', '1', '-l', '1', '-jpeg', '-jpegopt', 'quality=82', '-scale-to-x', '315', '-scale-to-y', '445', '-singlefile', path.join(OUT, 'pdf/keys/keys_5-12.pdf'), path.join(OUT, 'thumb/keys_5-12')]);
-  for (const [from, to] of [['pdf/keys/keys_5-12.pdf', 'pdf/keys_5-12.pdf'], ['thumb/keys_5-12.jpg', 'thumb/keys_5-12.jpg']]) fs.copyFileSync(path.join(OUT, from), path.join(ROOT, 'teacher-keys', to));
+  cp.execFileSync('pdftoppm', ['-f', '1', '-l', '1', '-jpeg', '-jpegopt', 'quality=82', '-scale-to-x', '315', '-scale-to-y', '445', '-singlefile', path.join(OUT, `pdf/keys/${KEYS}.pdf`), path.join(OUT, `thumb/${KEYS}`)]);
+  for (const [from, to] of [[`pdf/keys/${KEYS}.pdf`, `pdf/${KEYS}.pdf`], [`thumb/${KEYS}.jpg`, `thumb/${KEYS}.jpg`]]) { const dst = path.join(ROOT, 'teacher-keys', to); fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.copyFileSync(path.join(OUT, from), dst); }
   fs.writeFileSync(path.join(OUT, 'meta_keys.json'), JSON.stringify({ pages: pages.length, perPage: pages.map(p => p.length), zoom: fit.map(x => x.z) }));
 })();

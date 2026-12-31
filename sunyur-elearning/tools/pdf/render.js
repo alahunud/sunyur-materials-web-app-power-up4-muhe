@@ -1,7 +1,8 @@
-/* HTML string -> A4 PDF through Chromium (same route as the existing Murphy PDFs). Usage: const r = await openRenderer(); await r.pdf(html, outFile, {footer}); await r.close(); */
+/* HTML string -> A4 PDF through Chromium (A4, page numbers in the footer). Usage: const r = await openRenderer(); await r.pdf(html, outFile, {footer}); await r.close(); */
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const { ROOT, footerTpl } = require('./lib.js');
+const { ROOT, footerTpl, paint } = require('./lib.js');
+const { C } = require('../course.js');
 const TMP = path.join(ROOT, 'work', 'pdf_tmp');
 
 async function openRenderer() {
@@ -11,7 +12,7 @@ async function openRenderer() {
   return {
     async pdf(html, outFile, { footer, maxZoom } = {}) {
       const f = path.join(TMP, `r${process.pid}_${++n}.html`);
-      fs.writeFileSync(f, html);
+      fs.writeFileSync(f, paint(html));
       const page = await browser.newPage({ viewport: { width: 695, height: 1000 } });
       await page.goto('file://' + f, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
@@ -31,7 +32,7 @@ async function openRenderer() {
       await page.pdf({
         path: outFile, format: 'A4', printBackground: true,
         margin: { top: '12mm', bottom: '14mm', left: '13mm', right: '13mm' },
-        displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footerTpl(footer || 'Sunyur e-Learning · Murphy')
+        displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: paint(footerTpl(footer || `Sunyur e-Learning · ${C.name}`))
       });
       await page.close(); fs.unlinkSync(f);
       return fit;

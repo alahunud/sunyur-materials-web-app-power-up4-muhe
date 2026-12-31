@@ -1,8 +1,8 @@
-/* Cue-card pages: Murphy's card, teacher's script, intro + tracker, quick questions. Same look as the Week 1-4 cue-card PDFs. */
+/* Cue-card pages: the student's card, the teacher's script, intro + tracker, quick questions. */
 const { esc, header, docHTML } = require('./lib.js');
+const { C, span } = require('../course.js');
 
-const LVL = { 1: 'A2', 2: 'A2+', 3: 'B1' };
-const TAG = { circus: 'Circus', design: 'Design', mix: 'Circus + design' };
+const ME = C.name, LVL = { 1: C.now, 2: C.now + '+', 3: C.goal }, TAG = C.tags;
 const lessonNo = u => { const m = /^u(\d+)l(\d)$/.exec(u); return m ? `${m[1]}.${m[2]}` : u; };
 
 const CUE_CSS = `
@@ -55,9 +55,9 @@ function kvCard(t, rows, list) {
 }
 
 function cardHTML(c, unit) {
-  return `<div class="sheet">${header({ kind: 'Cue card', right: `Murphy's card · Week ${c.wk}`, rightSub: `Lesson ${lessonNo(c.u)} · ${LVL[c.lvl]}` })}
+  return `<div class="sheet">${header({ kind: 'Cue card', right: `${ME}'s card · Week ${c.wk}`, rightSub: `Lesson ${lessonNo(c.u)} · ${LVL[c.lvl]}` })}
   <h1 class="t">${esc(c.title)}</h1><div class="sub" style="font-size:1em;color:var(--ink)">${esc(c.scene)}</div>${chips(c, unit, c.wk)}
-  <div class="card c-amber"><h3 class="ch">Murphy's card · keep it private</h3><div class="big">${esc(c.mrole)}</div><div><b>Goal:</b> ${esc(c.goal)}</div></div>
+  <div class="card c-amber"><h3 class="ch">${ME}'s card · keep it private</h3><div class="big">${esc(c.mrole)}</div><div><b>Goal:</b> ${esc(c.goal)}</div></div>
   <div class="two"><div class="card">${kvCard(c.mf.t, c.mf.rows)}</div><div class="card"><h3 class="ch">Useful language</h3>${chip('pill', c.lang)}<h4 class="ch2">Key words</h4>${chip('kw', c.words)}</div></div>
   <h2 class="sec">Your cues</h2>
   ${c.steps.map((s, i) => `<div class="cue"><span class="n">${i + 1}</span><div><b>${esc(s.c)}</b>${chip('pill', s.f)}</div></div>`).join('')}
@@ -70,9 +70,9 @@ function scriptHTML(c, unit) {
   return `<div class="sheet">${header({ kind: 'Cue card', right: `Teacher's card · Week ${c.wk}`, rightSub: `Lesson ${lessonNo(c.u)} · ${LVL[c.lvl]}` })}
   <h1 class="t" style="font-size:2.2em">${esc(c.title)}</h1><div class="sub" style="font-size:.95em;color:var(--ink)">${esc(c.scene)}</div>${chips(c, unit, c.wk)}
   <div class="two" style="margin:.5em 0"><div class="card c-teal"><h3 class="ch">Teacher's card</h3><div class="big" style="font-size:1.25em">${esc(c.trole)}</div>${kvCard(tf.t, tf.rows).replace('<h3 class="ch">', '<h4 class="ch2" style="color:var(--ink)">').replace('</h3>', '</h4>')}</div>
-    <div class="card c-amber"><h3 class="ch">Murphy's goal</h3><div>${esc(c.goal)}</div><h4 class="ch2" style="color:var(--ink)">Language to listen for</h4>${chip('pill', c.lang)}<h4 class="ch2" style="color:var(--ink)">Key words</h4>${chip('kw', c.words)}</div></div>
+    <div class="card c-amber"><h3 class="ch">${ME}'s goal</h3><div>${esc(c.goal)}</div><h4 class="ch2" style="color:var(--ink)">Language to listen for</h4>${chip('pill', c.lang)}<h4 class="ch2" style="color:var(--ink)">Key words</h4>${chip('kw', c.words)}</div></div>
   <h2 class="sec" style="margin-top:.5em">The conversation, step by step</h2>
-  ${c.steps.map((s, i) => `<div class="stp"><span class="n">${i + 1}</span><div><div class="tl">${esc(s.s)}</div><div class="mc"><b>Murphy's cue:</b> ${esc(s.c)}</div><div class="tri"><div><b>Listen for</b>${esc(s.l)}</div><div><b>If stuck</b>${esc(s.h)}</div><div><b>Push further</b>${esc(s.x)}</div></div><div class="model"><b>Model answer</b> ${esc(s.m)}</div></div></div>`).join('')}
+  ${c.steps.map((s, i) => `<div class="stp"><span class="n">${i + 1}</span><div><div class="tl">${esc(s.s)}</div><div class="mc"><b>${ME}'s cue:</b> ${esc(s.c)}</div><div class="tri"><div><b>Listen for</b>${esc(s.l)}</div><div><b>If stuck</b>${esc(s.h)}</div><div><b>Push further</b>${esc(s.x)}</div></div><div class="model"><b>Model answer</b> ${esc(s.m)}</div></div></div>`).join('')}
   <div class="two" style="margin-top:.6em"><div class="card c-peach"><h3 class="ch">Go further</h3><div>${esc(c.ext)}</div></div><div class="card"><h3 class="ch">Notes</h3><div class="ln"></div><div class="ln"></div></div></div>
   </div>`;
 }
@@ -82,15 +82,15 @@ function introHTML(cues, wkRange, nQuick) {
   return `<div class="flow">${header({ kind: 'Cue cards', right: 'Teacher scripts', rightSub: wkRange })}
   <h1 class="t">Cue cards: <i>teacher's scripts</i></h1><div class="sub">${cues.length} two-sided conversations and ${nQuick} quick questions · Speak Studio, Cue-card mode · nothing is recorded</div>
   <div class="card c-amber"><h3 class="ch">How to run a cue-card conversation</h3><ul class="chk">
-   <li>Sit face to face. Murphy reads only Murphy's card and the teacher reads only the teacher's card, so each of you knows something the other does not.</li>
-   <li>Go one step at a time. Murphy's cue starts each step. The teacher says the line and listens for the key words.</li>
+   <li>Sit face to face. ${ME} reads only ${ME}'s card and the teacher reads only the teacher's card, so each of you knows something the other does not.</li>
+   <li>Go one step at a time. ${ME}'s cue starts each step. The teacher says the line and listens for the key words.</li>
    <li>Wait. A few seconds of silence is thinking time, not failure. Use "If stuck" only after the pause.</li>
    <li>Do not correct every mistake. Note one or two, then say the correct sentence naturally and move on.</li>
    <li>Finish with "Go further", then rate the talk. Do each one twice: the second time is easier and better.</li></ul></div>
   <div class="card c-teal" style="margin-top:.7em"><h3 class="ch">In the app and on paper</h3><ul class="chk plain">
    <li>App: Speak › Cue cards. Choose Cue cards at the top of Speak Studio and every speaking activity works without a microphone. The Cue Cards page shows both cards, the steps, a timer and the teacher's notes.</li>
-   <li>Paper: print Murphy's cards (one page each) for Murphy, and keep these scripts. Each conversation also appears in its lesson plan.</li>
-   <li>Levels: ★ A2, ★★ A2+, ★★★ B1. Start with the first conversation of the week and finish with the B1 ones.</li></ul></div>
+   <li>Paper: print ${ME}'s cards (one page each) for ${ME}, and keep these scripts. Each conversation also appears in its lesson plan.</li>
+   <li>Levels: ★ ${LVL[1]}, ★★ ${LVL[2]}, ★★★ ${LVL[3]}. Start with the first conversation of the week and finish with the ${LVL[3]} ones.</li></ul></div>
   <h2 class="sec">Conversation tracker</h2>
   <table class="trk"><thead><tr><th>#</th><th>Conversation</th><th>Lesson</th><th>Level</th><th style="width:12%">Date</th><th style="width:16%">Again · Good · Great</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -98,8 +98,8 @@ function introHTML(cues, wkRange, nQuick) {
 function quickHTML(cards, wkTitle, nQuick) {
   const wks = [...new Set(cards.map(c => c.cat))];
   let n = 0;
-  return `<div class="flow">${header({ kind: 'Quick questions', right: 'Cue cards', rightSub: 'Weeks 5 to 12' })}
-  <h1 class="t">Quick questions</h1><div class="sub">${nQuick} short cards · the teacher asks, Murphy answers, then the follow-up · Murphy may pass any card</div>
+  return `<div class="flow">${header({ kind: 'Quick questions', right: 'Cue cards', rightSub: span() })}
+  <h1 class="t">Quick questions</h1><div class="sub">${nQuick} short cards · the teacher asks, ${ME} answers, then the follow-up · ${ME} may pass any card</div>
   ${wks.map(cat => `<div class="band2">${esc(wkTitle(cat))}</div>${cards.filter(c => c.cat === cat).map((c, i) => `<div class="qn"><span class="k">${i + 1}</span><div><b>${esc(c.q)}</b><small>Follow-up: ${esc(c.fu)}</small></div></div>`).join('')}`).join('')}</div>`;
 }
 

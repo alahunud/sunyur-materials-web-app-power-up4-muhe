@@ -1,4 +1,4 @@
-/* Browser test for what Murphy sees.   node tools/check_look.js [address] [headings|dark|light]
+/* Browser test for what the student sees.   node tools/check_look.js [address] [headings|dark|light]
    First: python3 tools/build.py  and, in another window,  python3 -m http.server 8765 --directory assets
    headings      a tap on a part in the lesson bar stops with its heading in view, below the bars: on every screen size, in Arabic, with bigger text
    dark, light   all text can be read on the colour behind it: on every page, and while exercises, the test, games, cue cards and Speak Studio are
@@ -6,34 +6,35 @@
                  (3 to 1 for large text and icons). The light theme needs 3 to 1: its small grey notes are between 3.4 and 4.5.
    About a minute for each theme. Give one name to run one part. */
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
+const { SY, last, lessons, at, SAVE, IN } = require('./course.js'), HEAD = at(7, 1), KNOWN = SY.glossary[0][0]; // the lesson whose headings are tested, and a word of the course
 const ARG = process.argv.slice(2), BASE = ARG.find(a => /^http/.test(a)) || 'http://127.0.0.1:8765/index.html', ONLY = ARG.find(a => !/^http/.test(a));
 const wait = ms => new Promise(r => setTimeout(r, ms)); let good = 0, bad = 0; const no = m => { bad++; console.log('NOT OK  ' + m); };
 async function open(b, o = {}) {
   const c = await b.newContext({ viewport: { width: o.w || 1280, height: o.h || 900 }, permissions: ['microphone'], reducedMotion: o.still ? 'reduce' : 'no-preference' }), p = await c.newPage();
   p.setDefaultTimeout(9000); p.errs = []; p.on('pageerror', e => p.errs.push(String(e.stack || e).slice(0, 300)));
-  await c.addInitScript(([lang, theme, fs, still]) => {
+  await c.addInitScript(([lang, theme, fs, still, SAVE, IN]) => {
     let r = 7; Math.random = () => (r = (r * 16807) % 2147483647) / 2147483647; // the games ask the same questions every time
-    try { sessionStorage.setItem('sunyur.in', '1'); if (!localStorage.getItem('sunyur.elc.v1')) localStorage.setItem('sunyur.elc.v1', JSON.stringify({ lang, v2: 1, theme, name: 'Murphy', fs })); } catch (e) { /* */ }
+    try { sessionStorage.setItem(IN, '1'); if (!localStorage.getItem(SAVE)) localStorage.setItem(SAVE, JSON.stringify({ lang, v2: 1, theme, fs })); } catch (e) { /* */ }
     if (still) document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}'; document.head.append(s); });
-  }, [o.lang || 'en', o.theme || 'light', o.fs || 1, !!o.still]);
+  }, [o.lang || 'en', o.theme || 'light', o.fs || 1, !!o.still, SAVE, IN]);
   await p.goto(BASE + (o.hash || '#home')); await p.waitForSelector('#view *'); await p.evaluate(() => document.fonts.ready); return p;
 }
 
 /* ── headings ── */
 const SIZES = []; for (const [w, h] of [[360, 740], [390, 780], [600, 900], [820, 1100], [1024, 768], [1160, 760], [1366, 768], [1440, 900], [1920, 1000]]) for (const [lang, fs] of [['en', 1], ['ar', 1], ['en', 1.3]]) SIZES.push([w, h, lang, fs]);
 async function heading(b, [w, h, lang, fs]) {
-  const p = await open(b, { w, h, lang, fs, hash: '#lesson-7-1' }), gap = [];
-  for (let i = 0; i < 4; i++) {
+  const p = await open(b, { w, h, lang, fs, hash: '#' + HEAD.hash }), gap = [], parts = HEAD.l.stages.length;
+  for (let i = 0; i < Math.min(4, parts); i++) {
     await p.evaluate(i => document.querySelectorAll('#stagenav [data-act="jump"]')[i].click(), i);
     for (let same = 0, last = -1, k = 0; same < 6 && k < 80; k++) { await wait(60); const y = await p.evaluate(() => [...document.images].some(i => !i.complete && i.loading !== 'lazy') ? -2 : scrollY); same = y === last ? same + 1 : 0; last = y; }
     gap.push(await p.evaluate(i => { const q = s => document.querySelector(s).getBoundingClientRect(), g = Math.round(q('#st-' + i + ' .stage-h').top - Math.max(q('#top').bottom, q('#stagenav').bottom)); return g > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 3 ? 20 : g; }, i)); // the last part can end at the bottom of the page
   }
-  if (gap.every(g => g >= 4 && g <= 60) && !p.errs.length) good++; else no(`${w} px, ${lang}, text ${Math.round(fs * 100)}%: the four headings are ${gap.join(', ')} px below the bars ${p.errs.join(' ')}`); await p.context().close();
+  if (gap.every(g => g >= 4 && g <= 60) && !p.errs.length) good++; else no(`${w} px, ${lang}, text ${Math.round(fs * 100)}%: the headings are ${gap.join(', ')} px below the bars ${p.errs.join(' ')}`); await p.context().close();
 }
 
 /* ── contrast ── */
-const PAGES = ['home', 'toolkit', 'glossary', 'assessment', 'arcade', 'progress', 'mission', 'tourbook', 'phrasebook', 'games', 'docs', 'speak', 'speak-shadow', 'speak-role', 'speak-talk', 'speak-pic', 'speak-sound', 'speak-cards', 'game-think', 'game-argue', 'game-detect', 'game-pairs', 'game-sprint'];
-const LATER = ['home', 'progress', 'mission', 'tourbook', 'assessment', 'speak', 'speak-shadow', 'speak-talk', 'speak-pic', 'speak-cards', 'games', 'game-think', 'game-argue', 'game-detect']; // once more, with things marked as done
+const PAGES = ['home', 'toolkit', 'glossary', 'assessment', 'arcade', 'progress', 'mission', 'tourbook', 'phrasebook', 'games', 'docs', 'speak', 'speak-shadow', 'speak-role', 'speak-talk', 'speak-pic', 'speak-sound', 'speak-cards', 'game-think', 'game-argue', 'game-detect', 'game-pairs', 'game-sprint'].filter(k => k !== 'mission' || !SY.course); // only the first course has a page about its book
+const LATER = ['home', 'progress', 'mission', 'tourbook', 'assessment', 'speak', 'speak-shadow', 'speak-talk', 'speak-pic', 'speak-cards', 'games', 'game-think', 'game-argue', 'game-detect'].filter(k => PAGES.includes(k)); // once more, with things marked as done
 const LEAVE = ['lang', 'fs', 'theme', 'play', 'teach', 'reset-yes', 'game-exit', 'dlsave', 'dlzip', 'jump', 'jumpopen', 'say', 'pp', 'seek', 'rate', 'voice', 'modal-close', 'modal-close-nav']; // not pressed: they leave the page, save files or change nothing to look at
 const LAST = ['dtshow', 'cureset', 'cunext', 'dtnext', 'tlnext', 'roleagain', 'dtreset', 't-new', 'spmode', 'cutab', 'sotab', 'cueback', 'talkback', 'roleback', 'abback', 'reset', 'trclose']; // pressed after everything else on the page, in this order
 const TIMES = { opt: 6, check: 6, ord: 8, tick: 2, hint: 2, show: 3, prflip: 6, dtok: 14, dtfix: 3, dtnext: 2, spans: 9, sopick: 3, sotab: 3, cutab: 3, rec: 2, spmode: 2, custep: 2, rolenext: 14, cutimer: 2, gap: 2, mr: 4, ml: 4, abstance: 3, soedpick: 2, 't-sec': 3 };
@@ -69,7 +70,7 @@ const measure = ([need, at]) => {
   }
   return out;
 };
-const WORDS = [['texture', 'trshow'], ['where is the art studio', 'trask'], ['zzqx', '']], PRESSED = {}, HOVERED = new Set();
+const WORDS = [[KNOWN, 'trshow'], ['where is the art studio', 'trask'], ['zzqx', '']], PRESSED = {}, HOVERED = new Set();
 async function read(b, theme, pages, found) {
   const p = await open(b, { theme, still: true }), need = theme === 'dark' ? 4.5 : 3;
   const look = async (where, at) => { for (const x of await p.evaluate(measure, [need, at])) { const k = x[2] + '|' + x[3] + '|' + x[4]; if (!found.has(k)) found.set(k, [...x, where]); } };
@@ -84,7 +85,7 @@ async function read(b, theme, pages, found) {
     await go(h); await point(h); good++; const did = mode ? { spmode: 99 } : {}; if (/^(lesson|unit)-/.test(h) && !/^lesson-\d+-(1|3)$/.test(h)) for (const a in PRESSED) if (PRESSED[a] > 7) did[a] = 99; // the other lessons: only what was seldom pressed so far
     for (let step = 0; step < 90; step++) { // press one of every kind of button, then whatever appears next
       const act = await p.evaluate(([LEAVE, LAST, TIMES, did]) => {
-        document.querySelectorAll('#view input.gapin,#view input.txtin,#view textarea').forEach(i => { if (!i.value && !i.disabled) { i.value = 'nest'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } });
+        document.querySelectorAll('#view input.gapin,#view input.txtin,#view textarea').forEach(i => { if (!i.value && !i.disabled) { i.value = 'boat'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } });
         const n = a => did[a] || 0, all = [...document.querySelectorAll('#view [data-act],#scrim [data-act],.tools [data-act],#trpop [data-act]')].filter(e => !LEAVE.includes(e.dataset.act) && !e.disabled && e.tagName !== 'A' && e.getClientRects().length && n(e.dataset.act) < (TIMES[e.dataset.act] || 1));
         const e = all.sort((x, y) => LAST.indexOf(x.dataset.act) - LAST.indexOf(y.dataset.act) || n(x.dataset.act) - n(y.dataset.act))[0]; if (!e) return null; const kind = e.dataset.act, same = all.filter(x => x.dataset.act === kind); same[n(kind) % same.length].click(); return kind;
       }, [LEAVE, LAST, TIMES, did]); if (!act) break;
@@ -100,7 +101,7 @@ async function read(b, theme, pages, found) {
   const t0 = Date.now(), b = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] }), four = f => Promise.all([0, 1, 2, 3].map(f));
   if (!ONLY || ONLY === 'headings') { const q = [...SIZES]; await four(async () => { while (q.length) await heading(b, q.shift()); }); }
   for (const theme of ['dark', 'light']) if (!ONLY || ONLY === theme) {
-    const q = [...PAGES, ...['shadow', 'role', 'talk', 'pic', 'sound'].map(x => `speak-${x}+cue`)], found = new Map(); for (let u = 1; u <= 12; u++) { q.push('unit-' + u); for (let l = 1; l <= 5; l++) q.push(`lesson-${u}-${l}`); }
+    const q = [...PAGES, ...['shadow', 'role', 'talk', 'pic', 'sound'].map(x => `speak-${x}+cue`)], found = new Map(); for (let u = 1; u <= last; u++) q.push('unit-' + u, ...lessons.filter(x => x.w === u).map(x => x.hash));
     await four(() => read(b, theme, q, found).catch(e => no('the walk stopped: ' + String(e.message).slice(0, 300))));
     for (const x of [...found.values()].sort((x, y) => x[0] - y[0])) no(`${theme} ${String(x[0]).padEnd(5)} needs ${x[1]}  ${x[2]}  ${x[3]} on ${x[4]}  "${x[5]}"  ${x[6]}`);
   }

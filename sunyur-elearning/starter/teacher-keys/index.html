@@ -1,0 +1,53 @@
+<!-- STARTER: the keys page of the sample course. -->
+<title>Layla Teacher Keys</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
+<style>
+/* Layout: one hero, a warning, and one outlined card with the keys PDF and a download button. Same colours as the app: copy them from src/css/20_look.css. */
+:root{--bg:#e9f7f8;--card:#fbfeff;--ink:#0a2540;--ink2:#2c4a66;--amber:#ffc83d;--verm:#ff6b5e;--teal:#19b8c7;--s4:#ffedb8;--s3:#ffd0ca;--ok:#0b7f6c;--bad:#b92b37}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a2c;--card:#102d45;--ink:#e8f7ff;--ink2:#bcd9e8;--s4:#564b1f;--s3:#5b2f36;--ok:#4ddcbd;--bad:#ffb0a7}}
+:root[data-theme="dark"]{--bg:#071a2c;--card:#102d45;--ink:#e8f7ff;--ink2:#bcd9e8;--s4:#564b1f;--s3:#5b2f36;--ok:#4ddcbd;--bad:#ffb0a7}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:46rem;margin:0 auto;display:grid;gap:20px}
+.hero{background:var(--s4);border:2px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:clamp(18px,4vw,30px);display:grid;gap:10px}
+.tag{justify-self:start;background:var(--verm);color:#2a130c;border:2px solid var(--ink);border-radius:99px;padding:.15em .9em;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)}
+h1{font:800 clamp(2rem,6vw,3rem)/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0}
+.warn{background:var(--s3);border:2px solid var(--ink);border-radius:14px;padding:10px 16px;font-weight:700}
+.card{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:16px;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px;align-items:start}
+.th{width:7rem;aspect-ratio:210/297;border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:3px 3px 0 var(--verm)}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.b{display:grid;gap:6px;min-width:0}
+.wk{font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+h2{font:800 1.35rem/1.1 "Bricolage Grotesque",sans-serif;margin:0}
+.sub{color:var(--ink2);font-size:.92rem}
+.btn{justify-self:start;margin-top:4px;font:700 1rem "Bricolage Grotesque",sans-serif;color:#0a2540;background:var(--amber);border:2px solid var(--ink);border-radius:12px;padding:.55em 1.1em;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn[disabled]{opacity:.6}
+.msg{min-height:1.3em;font-size:.88rem;font-weight:600}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+@media (max-width:420px){.card{grid-template-columns:5.2rem minmax(0,1fr)}.th{width:5.2rem}}
+</style>
+<div class="wrap">
+  <header class="hero"><span class="tag">Teacher only</span><h1>Layla's homework keys</h1><p>Answers and model answers for every homework sheet. Open tasks show one model answer, not the only answer.</p></header>
+  <p class="warn">Do not share this link with Layla.</p>
+  <article class="card"><div class="th"><img src="thumb/keys.jpg" alt="First page of the homework answer keys"></div>
+    <div class="b"><span class="wk">All weeks</span><h2>Homework answer keys</h2><p class="sub">One page of answers for every three sheets · teacher copy</p><button class="btn" id="go1" type="button" aria-label="Download the answer keys as a PDF">Download PDF</button><p class="msg" id="m1" role="status"></p></div></article>
+</div>
+<script>
+// One shared download routine: fetch the PDF from this page, then hand it to the viewer's save dialog.
+function wire(btnId, msgId, url, filename) {
+  const go = document.getElementById(btnId), m = document.getElementById(msgId);
+  const say = (t, c) => { m.className = 'msg ' + (c || ''); m.textContent = t; };
+  go.addEventListener('click', async () => {
+    let dl = null; try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+    if (!dl) { say('Saving is not available in this view. Open this page in a normal browser tab.', 'bad'); return; }
+    go.disabled = true; say('Getting the file…');
+    try { const r = await fetch(url); if (!r.ok) throw { code: 'fetch' }; await dl.save({ filename: filename, data: await r.blob() }); say('Saved. Check your Downloads folder.', 'ok'); }
+    catch (e) { say(e && e.code === 'declined' ? 'Save cancelled. Tap the button to try again.' : 'Could not save the file. Please try again.', 'bad'); }
+    finally { go.disabled = false; }
+  });
+}
+wire('go1', 'm1', 'pdf/keys.pdf', 'TEACHER_Layla_Homework_Answer_Keys.pdf');
+</script>

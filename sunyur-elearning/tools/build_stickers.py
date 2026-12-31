@@ -6,7 +6,7 @@
 Eight flat pictures in the app's colours, with thick ink lines and one label each. The words are drawn as shapes, so they look the
 same on every computer. Hover Deck adds the white cut-out edge by itself. Only needed to change a sticker or to make a new one.
 """
-import glob, json, math, os
+import glob, json, math, os, re
 import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -14,6 +14,10 @@ from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK, CREAM, AMBER, ORANGE, VERM, TEAL, PINK, BLUE, LIME = '#2a130c', '#fff4e2', '#ffb627', '#ff8a1f', '#ff4b2b', '#12b8a2', '#ff6f91', '#2f9bff', '#c5d11a'
+LOOK = os.path.join(HERE, '..', 'src', 'css', '20_look.css')
+if os.path.exists(LOOK):  # a course made with tools/new_student.js has its own colours. The light ones come first in the file
+    _look = open(LOOK, encoding='utf8').read()
+    INK, CREAM, AMBER, ORANGE, VERM, TEAL = (re.search(r'--%s:(#[0-9a-f]{6})' % k, _look).group(1) for k in ('ink', 'on-dark', 'amber', 'orange', 'verm', 'teal'))
 
 FONT = TTFont(next(f for f in glob.glob(os.path.join(HERE, 'pdf', 'fonts', '*GIInE.woff2'))))
 FONT.flavor = None

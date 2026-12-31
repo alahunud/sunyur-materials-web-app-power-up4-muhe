@@ -1,0 +1,30 @@
+/* LOOK Blossom: cherry pink, wisteria and jade, with plum ink. */
+
+/* THE LOOK. Change the colours here and nowhere else: the app, the welcome screen, the PDFs and the stickers all use this list.
+   Write every colour as # and six characters. Keep the names. tools/check_look.js says where a text is hard to read:
+   4.5 to 1 for text, 3 to 1 for large text and icons. */
+
+/* light, and always the welcome screen */
+:root,.splash{
+  --bg:#fff3f5; --bg2:#ffe2e8; --card:#fffdfd; --card2:#ffebef; --line:#f4c1cc; --line2:#e39bac;     /* the page, cards, thin lines */
+  --ink:#3a1232; --hard:#3a1232; --fg:#3a1232; --fg2:#633a58; --mut:#835b77;                          /* outlines and shadows; text, softer text, small notes */
+  --amber:#ffcb52; --orange:#ff9f68; --verm:#ff7d9b; --brick:#b02a55; --teal:#48c8a8; --jade:#7d2a63; --cream:#fff4cf;   /* the vivid colours */
+  --amber-t:#874c04; --orange-t:#994101; --verm-t:#a62c51; --teal-t:#036854;                          /* the same colours, dark enough for text */
+  --on-accent:#3a1232; --on-dark:#fffdfd;                                                             /* text on a vivid colour, text on a dark one */
+  --on-ink:var(--on-dark); --on-ok:#fff; --on-rec:var(--on-accent);
+  --ok:#00755d; --ok-bg:#cdf3e8; --bad:#b92746; --bad-bg:#ffdade; --hint-bg:#fff3c8;                  /* right, wrong, hint */
+  --c1:#ff9f68; --c2:#48c8a8; --c3:#ff7d9b; --c4:#d29bff; --track:#f7d5dc;                            /* the colours of Weeks 1 to 4 (5 to 12 are in 10_app.css) */
+  --s1:#ffe1c8; --s2:#c9f2e5; --s3:#ffd1dc; --s4:#eedcff;                                             /* their soft versions. The home page stands on s4 */
+  --shadow:0 14px 30px -16px rgba(130,40,90,.35);
+}
+
+/* dark: petals under street lamps */
+:root[data-theme="dark"]{
+  --bg:#210d1d; --bg2:#2d1328; --card:#381a32; --card2:#462340; --line:#623457; --line2:#824c74;
+  --ink:#fff0f5; --hard:#10050e; --fg:#fff0f5; --fg2:#efcbdc; --mut:#e4b8d0;
+  --amber-t:#f1c45e; --orange-t:#feb892; --verm-t:#feb2c0; --teal-t:#68e4c3;
+  --on-ink:var(--on-accent); --on-ok:var(--on-accent); --on-rec:var(--on-accent);
+  --ok:#5cdfbd; --ok-bg:#17413a; --bad:#ff9db0; --bad-bg:#58202f; --hint-bg:#483a20; --track:#512a48;
+  --s1:#5e3a2b; --s2:#1d5148; --s3:#6a2a42; --s4:#4f3178;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.75);
+}

@@ -1,17 +1,16 @@
-/* Render the 40 homework sheets (Weeks 5-12) + the pack. Output: work/pdf_out/pdf/hw/*.pdf and work/pdf_out/meta_hw.json */
+/* Render the homework sheet of every lesson that has one in data/ + the pack. Output: work/pdf_out/pdf/hw/*.pdf and work/pdf_out/meta_hw.json */
 const fs = require('fs'), path = require('path');
-const { loadSY } = require('../load_content.js');
+const { SY, C, sheets, span } = require('../course.js');
 const { homeworkHTML, docHTML, ROOT } = require('./lib.js');
 const { openRenderer } = require('./render.js');
 const OUT = path.join(ROOT, 'work', 'pdf_out');
 const slug = s => String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 (async () => {
-  const SY = loadSY();
   const only = process.argv[2]; // e.g. "5.2" to render a single sheet
   const r = await openRenderer();
   const meta = []; const all = [];
-  for (let wk = 5; wk <= 12; wk++) {
+  for (const wk of sheets) {
     const data = require(`./data/u${wk}.js`);
     const unit = SY.units[wk - 1].title.en;
     for (const sh of data) {
@@ -19,12 +18,12 @@ const slug = s => String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '')
       all.push(html);
       if (only && only !== sh.id) continue;
       const file = `pdf/hw/HW_${sh.id}_${slug(sh.hw.title)}.pdf`;
-      const fit = await r.pdf(docHTML(html, `Homework ${sh.id}`), path.join(OUT, file), { footer: `Sunyur e-Learning · Homework ${sh.id} · Murphy` });
+      const fit = await r.pdf(docHTML(html, `Homework ${sh.id}`), path.join(OUT, file), { footer: `Sunyur e-Learning · Homework ${sh.id} · ${C.name}` });
       meta.push({ id: 'HW' + sh.id, file, title: sh.hw.title, sub: sh.hw.sub, wk, z: fit[0].z, h: fit[0].h });
     }
   }
   if (!only) {
-    await r.pdf(docHTML(all.join(''), 'Homework Weeks 5-12'), path.join(OUT, 'pdf/hw/Homework_Weeks_5-12_40_Sheets.pdf'), { footer: 'Sunyur e-Learning · Homework pack · Weeks 5–12 · Murphy' });
+    await r.pdf(docHTML(all.join(''), `Homework ${span('-')}`), path.join(OUT, `pdf/hw/Homework_${span('-').replace(' ', '_')}_${all.length}_Sheets.pdf`), { footer: `Sunyur e-Learning · Homework pack · ${span('–')} · ${C.name}` });
     fs.writeFileSync(path.join(OUT, 'meta_hw.json'), JSON.stringify(meta, null, 1));
   }
   await r.close();

@@ -1,8 +1,16 @@
 /* Shared pieces for the printable PDFs (HTML rendered by Chromium): styles, header band, task renderers.
-   The look follows the existing Murphy PDFs: Bricolage Grotesque + Atkinson Hyperlegible Next, mandala logo, tick band. */
-const path = require('path');
+   The look follows the app: Bricolage Grotesque + Atkinson Hyperlegible Next, mandala logo, tick band. */
+const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const FONTS = path.join(__dirname, 'fonts');
+const { C } = require('../course.js');
+
+/* The styles use Murphy's colours. A course with its own look (src/css/20_look.css) gets its colours in their place, just before a page is printed. */
+const LOOK = path.join(ROOT, 'src', 'css', '20_look.css'), WAS = { '#2a130c': 'ink', '#0b0807': 'ink', '#ff4b2b': 'verm', '#c9341a': 'brick', '#ff8a1f': 'orange', '#12b8a2': 'teal', '#0a7566': 'teal-t', '#ffb627': 'amber', '#ffd9b0': 's1', '#bdeee4': 's2', '#ffc5b8': 's3', '#ffe7a8': 's4', '#fffdf8': 'card', '#e0c08a': 'line', '#e0c8a0': 'line', '#d9b98a': 'line2', '#c9a35e': 'line2', '#6b4a38': 'mut' };
+const paint = !fs.existsSync(LOOK) ? html => html : (() => {
+  const now = {}; for (const [, k, v] of fs.readFileSync(LOOK, 'utf8').split('}')[0].matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)) now[k] = v;
+  return html => html.replace(/#[0-9a-f]{6}\b/gi, h => now[WAS[h.toLowerCase()]] || h).replace(/rgba\(201,163,94,/g, now.line2 ? `rgba(${[1, 3, 5].map(i => parseInt(now.line2.slice(i, i + 2), 16)).join()},` : '$&');
+})();
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const blanks = s => esc(s).replace(/___/g, '<span class="blank"></span>');
@@ -80,7 +88,7 @@ table.tb td{padding:.25em .5em;border:1.1px solid var(--ink);background:var(--ca
 const FONTCSS = () => `<link rel="stylesheet" href="${path.relative(path.join(ROOT, 'work', 'pdf_tmp'), path.join(FONTS, 'local.css')).replace(/\\/g, '/')}">`;
 
 const BAND = '<svg class="band" viewBox="0 0 1200 11" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><defs><pattern id="bp" width="8" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2.6" r="1.7" fill="#ff4b2b"/><circle cx="6" cy="8.1" r="1.7" fill="#12b8a2"/></pattern></defs><rect width="1200" height="11" fill="url(#bp)"/></svg>';
-const header = ({ kind, right, rightSub }) => `<div class="hd"><div class="l">${LOGO}<div><div class="b">Sunyur e-Learning</div><div class="k">Murphy's English Studio · ${esc(kind)}</div></div></div><div class="r"><b>${esc(right)}</b>${esc(rightSub || '')}</div></div>${BAND}`;
+const header = ({ kind, right, rightSub }) => `<div class="hd"><div class="l">${LOGO}<div><div class="b">Sunyur e-Learning</div><div class="k">${C.name}'s English Studio · ${esc(kind)}</div></div></div><div class="r"><b>${esc(right)}</b>${esc(rightSub || '')}</div></div>${BAND}`;
 
 /* ── task renderers ── */
 const T = {
@@ -121,11 +129,11 @@ function homeworkHTML(sheet, unitTitle, wk) {
   const tasks = sheet.tasks.map(x => T[x.k](x, ++no, seed)).join('');
   return `<div class="sheet">${header({ kind: 'Homework', right: `Week ${wk} · Lesson ${sheet.id}`, rightSub: unitTitle })}
     <h1 class="t">${esc(sheet.title)}</h1><div class="sub">${esc(sheet.sub)} · Week ${wk}</div>
-    <div class="namebox"><span><small>Name</small><b>Murphy</b></span><span><small>Date</small><span class="ln2"></span></span><span><small>Score</small><span class="sc"></span> / <span class="sc"></span></span></div>
+    <div class="namebox"><span><small>Name</small><b>${esc(C.name)}</b></span><span><small>Date</small><span class="ln2"></span></span><span><small>Score</small><span class="sc"></span> / <span class="sc"></span></span></div>
     ${tasks}</div>`;
 }
 
 const docHTML = (body, title) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>${FONTCSS()}<style>${CSS}</style></head><body>${body}</body></html>`;
 const footerTpl = left => `<div style="width:100%;font-size:6.5pt;color:#6b4a38;padding:0 13mm;display:flex;justify-content:space-between;font-family:Helvetica,Arial,sans-serif"><span>${esc(left)}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`;
 
-module.exports = { ROOT, esc, blanks, shuffle, LOGO, CSS, FONTCSS, header, T, keyFor, homeworkHTML, docHTML, footerTpl };
+module.exports = { paint, ROOT, esc, blanks, shuffle, LOGO, CSS, FONTCSS, header, T, keyFor, homeworkHTML, docHTML, footerTpl };

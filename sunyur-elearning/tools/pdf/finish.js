@@ -1,6 +1,6 @@
 /* After the PDFs are rendered: put them in assets/pdf, make thumbnails, regenerate src/content/96_generated_docs.js */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
-const { loadSY } = require('../load_content.js');
+const { SY, C, last, lessons, sheets, span, s } = require('../course.js');
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'work', 'pdf_out'), PUB = path.join(ROOT, 'assets');
 
@@ -13,23 +13,24 @@ function thumb(file) {
 }
 const entry = (file, id, badge, title, sub, group, tone) => { stage(file); return { file, thumb: thumb(file), name: path.basename(file), pages: pages(path.join(PUB, file)), id, badge, title, sub, group, tone }; };
 
-const SY = loadSY();
-const docs = SY.docs.filter(d => !/^(HW(5|6|7|8|9|10|11|12)\.|PLAN(5|6|7|8|9|10|11|12)$|OBJ2|PLANALL2|HWALL2|SPEAK2|CUEM2|CUET2)/.test(d.id));
-// updated guide
-const gi = docs.findIndex(d => d.id === 'GUIDE');
-docs[gi] = entry('pdf/guide/Murphy_App_Guide.pdf', 'GUIDE', 'GUIDE', 'App guide', 'How everything works · Weeks 1 to 12', 'guide', 'amber');
+// the documents that these scripts make are replaced; finished PDFs from somewhere else stay in the list
+const w = sheets.join('|'), docs = SY.docs.filter(d => !new RegExp(`^(HW(${w})\\.|PLAN(${w})$|OBJ2|PLANALL2|HWALL2|SPEAK2|CUEM2|CUET2)`).test(d.id));
+const weeks = span('-').replace(' ', '_'), inAll = lessons.filter(x => sheets.includes(x.w)).length, cues = SY.speak.cues.filter(c => sheets.includes(c.wk)).length, quick = SY.speak.cards.filter(c => /^w\d+$/.test(c.cat) && sheets.includes(+c.cat.slice(1))).length;
+// guide
+const guide = entry(`pdf/guide/${C.file}_App_Guide.pdf`, 'GUIDE', 'GUIDE', 'App guide', `How everything works · ${span(' to ', Array.from({ length: last }, (_, i) => i + 1))}`, 'guide', 'amber'), gi = docs.findIndex(d => d.id === 'GUIDE');
+if (gi < 0) docs.unshift(guide); else docs[gi] = guide;
 // speak
-docs.push(entry('pdf/speak/Murphy_Speaking_Pack_Weeks_5-12.pdf', 'SPEAK2', 'SPEAK', 'Speaking pack: Weeks 5 to 12', 'Shadow It, role-plays, talk cards, quick questions, weekly log', 'speak', 'verm'));
-docs.push(entry('pdf/speak/Murphy_Cue_Cards_Weeks_5-12_Murphys_Cards.pdf', 'CUEM2', 'CARDS', "Cue cards: Murphy's cards, Weeks 5 to 12", '16 conversations · one page each · print and hand to Murphy', 'speak', 'amber'));
-docs.push(entry('pdf/speak/Murphy_Cue_Cards_Weeks_5-12_Teacher_Scripts.pdf', 'CUET2', 'SCRIPT', "Cue cards: teacher's scripts, Weeks 5 to 12", 'Steps, listen-for, models, tracker and 48 quick questions', 'speak', 'teal'));
+docs.push(entry(`pdf/speak/${C.file}_Speaking_Pack_${weeks}.pdf`, 'SPEAK2', 'SPEAK', `Speaking pack: ${span()}`, 'Shadow It, role-plays, talk cards, quick questions, weekly log', 'speak', 'verm'));
+docs.push(entry(`pdf/speak/${C.file}_Cue_Cards_${weeks}_${C.file}s_Cards.pdf`, 'CUEM2', 'CARDS', `Cue cards: ${C.name}'s cards, ${span()}`, `${cues} conversations · one page each · print and hand to ${C.name}`, 'speak', 'amber'));
+docs.push(entry(`pdf/speak/${C.file}_Cue_Cards_${weeks}_Teacher_Scripts.pdf`, 'CUET2', 'SCRIPT', `Cue cards: teacher's scripts, ${span()}`, `Steps, listen-for, models, tracker and ${quick} quick questions`, 'speak', 'teal'));
 // plans
-docs.push(entry('pdf/plans/Course_Map_and_Objectives_Weeks_5-12.pdf', 'OBJ2', 'AIMS', 'Course map and objectives: Weeks 5 to 12', '8 weeks · 40 lessons · what Murphy can do', 'plans', 'teal'));
+docs.push(entry(`pdf/plans/Course_Map_and_Objectives_${weeks}.pdf`, 'OBJ2', 'AIMS', `Course map and objectives: ${span()}`, `${sheets.length} week${s(sheets.length)} · ${inAll} lessons · what ${C.name} can do`, 'plans', 'teal'));
 const meta = require(path.join(OUT, 'meta_plans.json'));
-for (const m of meta) docs.push(entry(m.file, m.id, 'W' + m.wk, 'Lesson plans: Week ' + m.wk, `${m.unit} · lessons ${m.wk}.1 to ${m.wk}.5`, 'plans', 'c' + m.wk));
-docs.push(entry('pdf/plans/Lesson_Plans_Weeks_5-12.pdf', 'PLANALL2', 'ALL', 'All 40 lesson plans, Weeks 5 to 12', 'Weeks 5 to 12 in one file', 'plans', 'blush'));
+for (const m of meta) docs.push(entry(m.file, m.id, 'W' + m.wk, 'Lesson plans: Week ' + m.wk, `${m.unit} · lessons ${m.wk}.1 to ${m.wk}.${SY.units[m.wk - 1].lessons.length}`, 'plans', 'c' + m.wk));
+if (sheets.length > 1) docs.push(entry(`pdf/plans/Lesson_Plans_${weeks}.pdf`, 'PLANALL2', 'ALL', `All ${inAll} lesson plans, ${span()}`, `${span()} in one file`, 'plans', 'blush'));
 // homework
 for (const m of require(path.join(OUT, 'meta_hw.json'))) docs.push(entry(m.file, m.id, 'HW ' + m.id.slice(2), m.title, m.sub, 'hw' + m.wk, 'c' + m.wk));
-docs.push(entry('pdf/hw/Homework_Weeks_5-12_40_Sheets.pdf', 'HWALL2', 'PACK', 'Homework Weeks 5 to 12 in one pack', '40 sheets · print single-sided on A4', 'pack', 'blush'));
+docs.push(entry(`pdf/hw/Homework_${weeks}_${inAll}_Sheets.pdf`, 'HWALL2', 'PACK', `Homework ${span()} in one pack`, `${inAll} sheets · print single-sided on A4`, 'pack', 'blush'));
 
 fs.writeFileSync(path.join(ROOT, 'src', 'content', '96_generated_docs.js'), '/* generated by tools/pdf/finish.js */\nwindow.SY.docs = ' + JSON.stringify(docs) + ';\n');
 const tot = docs.reduce((a, d) => { const p = path.join(PUB, d.file); return a + (fs.existsSync(p) ? fs.statSync(p).size : 0); }, 0);

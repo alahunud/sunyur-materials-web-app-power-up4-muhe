@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-look="reef">
+<head>
+<meta charset="utf-8">
+<title>Next student's course</title>
+<meta name="claude:search" content="A student card that writes a master prompt. A teacher types a first name, level, interests and books, picks one of six colour worlds, and sees the welcome screen of the new English course app change at once. Then the finished prompt is copied into a new Claude chat or saved as a file. Bright colours, a turning mandala, thick outlines. Also: prompt builder, course builder, handoff page.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif:ital@1&family=Noto+Sans+Arabic:wght@600;700&family=Noto+Sans+SC:wght@600;700&display=swap">
+<style>
+/* The page wears the look that is chosen: the same lists of colours that the app gets (starter/looks), put in here by build.py. */
+/*LOOKS*/
+:root{color-scheme:light dark;--c5:#ff6f91;--c6:#2f9bff;--c7:#5cbf3a;--c8:#8a63ff;--c9:#c5d11a;--c10:#e27bb0;--c11:#16c6e8;--c12:#f6c90e;--edge:var(--hard);--show:"Bricolage Grotesque",system-ui,sans-serif;--gut:max(clamp(16px,4vw,56px),env(safe-area-inset-left,0px))}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark;--edge:var(--line2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--edge:var(--line2)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip;transition:background .5s,color .3s}
+h1,h2,h3{font-family:var(--show);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.2vw,3.25rem)}h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}h3{font-size:1.25rem;line-height:1.2}
+p{margin:0}a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--verm);outline-offset:3px;border-radius:6px}
+
+/* ── the first screen: the card on the left, the app's welcome screen on the right ── */
+.split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);border-bottom:3px solid var(--hard)}
+.left{padding:clamp(22px,3vw,40px) clamp(20px,3vw,44px) 0 var(--gut);display:grid;gap:26px;align-content:start}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1rem/1.1 var(--show)}.brand svg{width:36px;height:36px}
+.lead{font-size:1.12rem;color:var(--fg2);max-width:34rem;margin-top:.7rem}
+form{display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0}
+.f{display:grid;gap:8px;align-content:start}
+.f>label,.f>.l,legend{font:700 1.08rem/1.25 var(--show);padding:0}
+legend{margin-bottom:8px}
+.f small,.hint{font-size:.92rem;color:var(--fg2);line-height:1.4}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:16px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:1.05rem;color:var(--fg);background:var(--card);border:2px solid var(--edge);border-radius:12px;padding:.62em .85em;min-height:48px}
+textarea{min-height:84px;resize:vertical;line-height:1.45;display:block}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:1}
+.big input{font:800 1.7rem/1.1 var(--show);min-height:62px;letter-spacing:-.02em;background:var(--s4)}
+.big input::placeholder{color:color-mix(in srgb,var(--fg) 62%,transparent);font-weight:500}
+.names{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}.names .f:only-child,.names:has([hidden]) .f{grid-column:1/-1}
+.names input{height:64px}.names #f-arabic{font-size:1.35rem;font-weight:700}.names #f-arabic::placeholder{font-weight:400}
+.pick{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+
+/* the six looks: every tile wears its own colours */
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.8rem,1fr));gap:10px}
+.look{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px;min-height:56px;padding:6px 7px;border-radius:14px;border:2px solid var(--ink);background:var(--s4);color:var(--ink);font:700 1.02rem/1.1 var(--show);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .14s,box-shadow .14s}
+.look svg{width:36px;height:36px}.look:hover{transform:translate(-1px,-2px);box-shadow:5px 6px 0 var(--ink)}
+.look:has(:checked){background:var(--amber);box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+.look:has(:focus-visible){outline:3px solid var(--verm);outline-offset:6px}
+.own svg{border-radius:50%}
+.looks+.f{margin-top:12px}
+
+/* weeks: twelve blocks, in the colours of the weeks */
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.weeks label{position:relative;display:grid;place-items:center;height:48px;border:2px solid var(--line2);border-radius:9px;background:var(--card);color:var(--fg2);font:700 1rem var(--show);cursor:pointer;transition:background .16s,transform .12s}
+.weeks label.on{background:var(--w);border-color:var(--hard);color:var(--on-accent)}
+.weeks label:hover{transform:translateY(-3px)}.weeks label:has(:focus-visible){outline:3px solid var(--verm);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:.35em 1.05em;border:2px solid var(--line2);border-radius:99px;background:var(--card);font-weight:700;cursor:pointer}
+.chip:has(:checked){background:var(--teal);border-color:var(--hard);color:var(--on-accent);box-shadow:2px 2px 0 var(--hard)}
+.chip:has(:focus-visible){outline:3px solid var(--verm);outline-offset:2px}
+.chip b{font-family:"Noto Sans Arabic","Noto Sans SC",sans-serif}
+
+/* copy: always in reach */
+.bar{position:sticky;bottom:0;z-index:5;margin:0 calc(-1*clamp(20px,3vw,44px)) 0 calc(-1*var(--gut));padding:14px clamp(20px,3vw,44px) max(14px,env(safe-area-inset-bottom,0px)) var(--gut);background:var(--bg2);border-top:3px solid var(--hard);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.5em 1.25em;border:2px solid var(--hard);border-radius:12px;background:var(--card);color:var(--fg);font:700 1.05rem/1.1 var(--show);cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--hard);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 5px 0 var(--hard)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard)}
+.btn.go{background:var(--amber);color:var(--on-accent)}
+.link{background:none;border:0;padding:6px 2px;min-height:44px;font:600 1rem "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--fg2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#note{flex:1 1 12rem;font-size:.95rem;color:var(--fg2);line-height:1.35}
+
+/* the welcome screen of the app: always the light colours of the look, as in the app itself */
+.stage{position:sticky;top:0;height:100vh;height:100dvh;min-height:460px;max-height:1000px;overflow:hidden;background:var(--bg);color:var(--ink);border-left:3px solid var(--hard);display:grid;place-items:center;isolation:isolate}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.welcome{display:grid;justify-items:center;text-align:center;padding-bottom:46px}
+.logo{font:800 clamp(3rem,7.4vw,5.6rem)/.9 var(--show);letter-spacing:-.035em;color:var(--ink);text-shadow:3px 3px 0 var(--s1)}
+.sub{font:600 clamp(.85rem,1.6vw,1.2rem)/1 var(--show);letter-spacing:.26em;text-indent:.26em;color:var(--verm-t);margin-top:.5rem}
+.emblem{position:relative;width:clamp(9rem,15vw,12rem);aspect-ratio:1;margin-top:2.6rem;border-radius:50%;background:radial-gradient(circle,var(--card) 62%,var(--s4) 64%);display:grid;place-items:center;box-shadow:0 0 0 3px var(--ink),0 0 0 9px var(--bg),0 0 0 12px var(--teal),7px 9px 0 12px var(--ink)}
+.emblem svg{position:absolute;inset:0;width:100%;height:100%;animation:turn 60s linear infinite}
+.emblem.pop{animation:pop .34s ease}
+.hello{position:relative;display:grid;gap:.18rem;justify-items:center;width:72%}
+.hello i{font:600 .95rem/1 var(--show);color:var(--fg2)}
+.hello b{font:800 1.9rem/1 var(--show);letter-spacing:-.02em;overflow-wrap:anywhere}
+.hello em{font:normal 700 .86rem/1.3 "Noto Sans Arabic","Noto Sans SC",sans-serif;color:var(--verm-t)}
+.tag{position:absolute;font:800 1rem/1 var(--show);padding:.5em .85em;border:2px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+#t-level{top:7%;right:6%;background:var(--card);transform:rotate(5deg)}
+#t-weeks{top:9%;left:6%;background:var(--teal);color:var(--on-accent);transform:rotate(-5deg)}
+#t-less{bottom:108px;right:7%;background:var(--amber);color:var(--on-accent);transform:rotate(-4deg)}
+.tick{position:absolute;left:-10px;right:-10px;bottom:30px;overflow:hidden;background:var(--verm);color:var(--on-accent);border-block:2px solid var(--ink);transform:rotate(-1.2deg)}
+.tick div{display:flex;gap:1.2rem;width:max-content;padding:.6rem 0;font:700 1.12rem/1.2 var(--show);white-space:nowrap;animation:run 40s linear infinite}
+.who{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:.84rem;line-height:1.3;color:var(--ink);background:var(--card);border-radius:99px;padding:1px 12px;white-space:nowrap}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes run{to{transform:translateX(-50%)}}@keyframes pop{40%{transform:scale(1.06) rotate(-2deg)}}
+
+/* ── below: the prompt, the pictures ── */
+.band{padding-block:clamp(38px,5vw,72px);padding-inline:var(--gut)}.in{max-width:1240px;margin-inline:auto}
+.b2{background:var(--s2)}.b3{background:var(--bg)}.b4{background:var(--s4)}.band+.band,footer{border-top:3px solid var(--hard)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.paper{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px}
+#out{height:100%;min-height:420px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-radius:14px;box-shadow:6px 6px 0 var(--hard);padding:18px 20px;resize:none}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:2px solid var(--hard);border-radius:16px;padding:14px 16px;box-shadow:4px 4px 0 var(--hard)}
+.steps svg{width:64px;height:64px}.steps p{font-size:1rem;color:var(--fg2);margin-top:3px}
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:26px}
+figure{margin:0}.worlds img{border:3px solid var(--hard);border-radius:16px;box-shadow:7px 8px 0 var(--hard);background:var(--card);width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.worlds figure:first-child img{transform:rotate(-1.1deg)}.worlds figure:last-child img{transform:rotate(1deg)}
+figcaption{margin-top:20px}figcaption p{color:var(--fg2);margin-top:4px;max-width:34rem}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);margin-top:26px}
+.shots figure{background:var(--card);border:2px solid var(--hard);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--hard)}
+.shots img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;border-bottom:2px solid var(--hard)}
+.shots figcaption{margin:0;padding:14px 16px 16px}.shots p{font-size:1rem}
+footer{background:var(--bg2)}footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding-block:22px}footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+[hidden]{display:none!important}
+
+@media (max-width:860px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .stage{position:relative;order:-1;height:min(66vh,480px);min-height:430px;border-left:0;border-bottom:3px solid var(--hard)}
+  .left{padding-right:var(--gut)}.bar{margin-right:calc(-1*var(--gut));padding-right:var(--gut)}
+  .logo{font-size:clamp(3rem,12vw,4.4rem)}.emblem{width:9.6rem;margin-top:2.1rem}.hello b{font-size:1.6rem}
+  .two,.worlds{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}#out{height:380px}
+}
+@media (max-width:520px){
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding:0 var(--gut) 12px}.shots figure{flex:0 0 82%;scroll-snap-align:center}
+  .names{grid-template-columns:minmax(0,1fr);gap:20px}#t-less{bottom:92px;right:3%}
+  .weeks{grid-template-columns:repeat(6,minmax(0,1fr))}.steps li{grid-template-columns:52px minmax(0,1fr)}.steps svg{width:52px;height:52px}.bar .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tick div{padding-left:24px}}
+</style>
+</head>
+<body>
+<main>
+<section class="split">
+  <div class="left">
+    <header>
+      <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true" data-mini></svg>Sunyur e-Learning Center</div>
+      <h1 style="margin-top:20px">Build the next student's course</h1>
+      <p class="lead">Fill in the card and watch the app's welcome screen change. Then copy the prompt into a new Claude Code chat, and Claude builds the whole course around this one student.</p>
+    </header>
+    <form id="card" autocomplete="off">
+      <div class="names"><div class="f big"><label for="f-name">First name</label><input type="text" id="f-name" maxlength="24" placeholder="Layla" autocomplete="off"></div>
+      <div class="f" id="ar-box"><label for="f-arabic">The name in Arabic</label><input type="text" id="f-arabic" maxlength="24" lang="ar" dir="rtl" placeholder="ليلى" autocomplete="off"></div></div>
+      <fieldset><legend style="margin-bottom:2px">Colours</legend><p class="hint" style="margin:0 0 12px">For the app, the welcome screen, the PDFs and the stickers.</p><div class="looks" id="looks"></div>
+        <div class="f" id="own-box" hidden><label for="f-own">Your own colours</label><input type="text" id="f-own" placeholder="Night sky: deep blue, silver and one warm orange"></div></fieldset>
+      <div class="f"><label for="f-loves">What does this student love, study or dream about?</label><textarea id="f-loves" placeholder="Diving, turtles, baking, old maps"></textarea><small>The whole course is set in this world.</small></div>
+      <div class="f"><label for="f-hard">What is hard for this student?</label><textarea id="f-hard" placeholder="Very quiet in class. Mixes up P and B. Forgets the s in she works."></textarea><small>Only for Claude. It never appears in the app.</small></div>
+      <div class="row">
+        <div class="f"><label for="f-age">Age</label><input type="text" id="f-age" maxlength="20" placeholder="16"></div>
+        <div class="f"><label for="f-now">Level today</label><select id="f-now"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option value="">Not sure</option></select></div>
+        <div class="f"><label for="f-goal">Level to reach</label><select id="f-goal"><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select></div>
+      </div>
+      <fieldset class="f"><legend>Weeks</legend><div class="weeks" id="weeks"></div></fieldset>
+      <div class="row">
+        <div class="f"><label for="f-less">Lessons a week</label><select id="f-less"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+        <div class="f"><label for="f-min">Minutes a lesson</label><select id="f-min"><option>30</option><option>45</option><option selected>55</option><option>60</option><option>75</option><option>90</option></select></div>
+      </div>
+      <div class="f"><label for="f-books">Which books or topics does it follow?</label><textarea id="f-books" placeholder="Oxford Discover 2, Units 1 to 4. I will attach the pages."></textarea><small>Photos or a PDF of the pages go into the chat, next to the prompt. Claude follows the topics and writes its own texts.</small></div>
+      <fieldset class="f"><legend>Help in the app, next to English</legend><div class="chips"><label class="chip"><input class="pick" type="checkbox" id="f-ar" checked>Arabic <b lang="ar">ع</b></label><label class="chip"><input class="pick" type="checkbox" id="f-zh" checked>Chinese <b lang="zh">中</b></label></div></fieldset>
+      <fieldset class="f"><legend>Speaking starts with</legend><div class="chips"><label class="chip"><input class="pick" type="radio" name="speak" id="f-cue" value="cue">Cue cards, no microphone</label><label class="chip"><input class="pick" type="radio" name="speak" id="f-rec" value="rec" checked>Recording</label></div><small>The student can switch at any time.</small></fieldset>
+      <div class="f"><label for="f-repo">Where is the work saved?</label><input type="text" id="f-repo" inputmode="url" placeholder="github.com/you/next-course"><small>A private GitHub repository for this student. <a href="https://github.com/new?name=next-course&visibility=private" target="_blank" rel="noopener">Make one</a>, or leave this empty and Claude will offer you one.</small></div>
+      <div class="f" style="padding-bottom:18px"><label for="f-more">Anything else?</label><textarea id="f-more" placeholder="A test in March. Short texts on Fridays."></textarea><button class="link" type="button" id="clear" style="justify-self:start">Clear the card</button></div>
+    </form>
+    <div class="bar"><button class="btn go" type="button" id="copy">Copy the prompt</button><button class="btn" type="button" id="save">Save as a file</button><p id="note" role="status">The card stays in this browser. Nothing is sent.</p></div>
+  </div>
+  <div class="stage always" id="stage" role="img" aria-label="The welcome screen of the new app">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <span class="tag" id="t-weeks"></span><span class="tag" id="t-level"></span>
+    <div class="welcome"><span class="logo">Sunyur</span><span class="sub">E-LEARNING CENTER</span>
+      <div class="emblem" id="emblem"><svg viewBox="0 0 200 200" aria-hidden="true" id="petals"></svg><div class="hello"><i>Welcome,</i><b id="s-name">Layla</b><em id="s-hi"></em></div></div></div>
+    <span class="tag" id="t-less"></span>
+    <div class="tick" aria-hidden="true"><div id="tick"></div></div>
+    <span class="who" id="who">Sample: Layla, who loves the sea</span>
+  </div>
+</section>
+
+<section class="band b2"><div class="in two">
+  <div class="paper"><h2>The prompt, already filled in</h2><textarea id="out" readonly spellcheck="false" aria-label="The master prompt">Writing the prompt …</textarea></div>
+  <div><h2>What happens next</h2><ol class="steps" id="steps"></ol></div>
+</div></section>
+
+<section class="band b3"><div class="in">
+  <h2>One app, a new world for every student</h2>
+  <div class="worlds">
+    <figure><img src="img/murphy.jpg" width="1400" height="875" alt="The home page of the first course, in amber, tomato red and teal: Let's practise English, your way" loading="lazy"><figcaption><h3>Murphy studies graphic design</h3><p>The first course. A touring show needs a designer, and every week adds a page to the Tour Book.</p></figcaption></figure>
+    <figure><img src="img/layla.jpg" width="1400" height="875" alt="The home page of the sample course, in sea colours: Let's practise English, your way, with a photo of a diver" loading="lazy"><figcaption><h3>Layla loves the sea</h3><p>The sample inside the kit. Layla is invented: a reporter on a research boat who fills a Logbook.</p></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band b4"><div class="in">
+  <h2>Every course comes with all of this</h2>
+  <div class="shots" id="shots"></div>
+</div></section>
+</main>
+<footer class="band" style="padding-block:0"><div class="in"><a href="https://claude.ai/artifact/HEetkiywTt7TFaxXDfsN5X" target="_blank" rel="noopener">Murphy's live app</a><a href="https://claude.ai/artifact/731JPyvBRGkuYNSq4DfeJY" target="_blank" rel="noopener">The prompt for Hover Deck and Bolt</a><a href="https://github.com/alahunud/sunyur-materials-web-app-power-up4-muhe" target="_blank" rel="noopener">All files on GitHub</a></div></footer>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="text/plain" id="master">/*PROMPT*/</script>
+<script>
+{
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), LOOKS = /*NAMES*/[];
+const ROLES = ['amber', 'verm', 'teal', 'orange'], petals = (n, r0, r1, half) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, p = (r, d) => `${(100 + r * Math.sin(a + d)).toFixed(1)} ${(100 - r * Math.cos(a + d)).toFixed(1)}`; return `<path d="M${p(r0, -half)}L${p(r1, 0)}L${p(r0, half)}Z" fill="var(--${ROLES[i % 4]})"/>`; }).join('');
+const mini = `<g transform="scale(.5)"><circle cx="100" cy="100" r="96" fill="var(--ink)"/><circle cx="100" cy="100" r="88" fill="var(--card)"/>${petals(16, 52, 84, .16)}<circle cx="100" cy="100" r="42" fill="none" stroke="var(--teal)" stroke-width="9"/><circle cx="100" cy="100" r="22" fill="var(--verm)"/></g>`;
+document.querySelectorAll('[data-mini]').forEach(s => { s.innerHTML = mini; }); $('petals').innerHTML = petals(28, 82, 96, .055) + '<circle cx="100" cy="100" r="76" fill="none" stroke="var(--amber)" stroke-width="3" stroke-dasharray="1.5 6.5" stroke-linecap="round"/><circle cx="100" cy="100" r="68" fill="none" stroke="var(--teal)" stroke-width="1.6"/>';
+
+/* ── the tiles, the weeks, the steps, the pictures ── */
+$('looks').innerHTML = LOOKS.map(([k, title]) => `<label class="look" data-l="${k}"><input class="pick" type="radio" name="look" id="l-${k}" value="${k}"${k === 'reef' ? ' checked' : ''}><svg viewBox="0 0 100 100" aria-hidden="true">${mini}</svg>${title}</label>`).join('')
+  + '<label class="look own" data-l="studio"><input class="pick" type="radio" name="look" id="l-own" value="own"><svg viewBox="0 0 46 46" aria-hidden="true" style="background:conic-gradient(#ff4b2b,#ffc02e,#5cbf3a,#16c6e8,#8a63ff,#ff6fae,#ff4b2b);border:3px solid var(--ink)"></svg>My own</label>';
+$('weeks').innerHTML = Array.from({ length: 12 }, (_, i) => `<label style="--w:var(--c${i + 1})"><input class="pick" type="radio" name="weeks" id="w-${i + 1}" value="${i + 1}"${i === 3 ? ' checked' : ''}>${i + 1}</label>`).join('');
+const S0 = 'stroke="var(--hard)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+$('steps').innerHTML = [
+  ['Open a new Claude Code chat', 'Choose the student\'s private repository there, so that every week is saved. <a href="https://claude.ai/code" target="_blank" rel="noopener">Open Claude Code</a>', `<path d="M8 12h48v32H30L18 56V44H8Z" fill="var(--amber)" ${S0}/><path d="M32 20v16M24 28h16" ${S0} fill="none"/>`],
+  ['Paste the prompt, attach the book pages', 'Then let Claude work. It asks at most one message of questions.', `<path d="M14 8h26l10 10v38H14Z" fill="var(--card)" ${S0}/><path d="M22 26h20M22 35h20M22 44h12" ${S0} fill="none" stroke-width="3.4"/><path d="M44 30v18a7 7 0 0 0 14 0V28" fill="none" stroke="var(--verm)" stroke-width="5" stroke-linecap="round"/>`],
+  ['Week 1 comes first', 'Claude sends you a private link when the first week is finished, and goes on with the next.', `<circle cx="32" cy="32" r="25" fill="var(--teal)" ${S0}/><path d="M26 20l19 12-19 12Z" fill="var(--card)" ${S0}/>`],
+  ['Did the chat stop? Paste it again', 'The same prompt in a new chat finds the plan in the repository and carries on from there.', `<path d="M12 32a20 20 0 0 1 35-13l5 5M52 32a20 20 0 0 1-35 13l-5-5" fill="none" stroke="var(--hard)" stroke-width="13" stroke-linecap="round"/><path d="M12 32a20 20 0 0 1 35-13l5 5M52 32a20 20 0 0 1-35 13l-5-5" fill="none" stroke="var(--verm)" stroke-width="6" stroke-linecap="round"/>`]
+].map(([h, p, art]) => `<li><svg viewBox="0 0 64 64" aria-hidden="true">${art}</svg><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+$('shots').innerHTML = [
+  ['lesson', 'Lessons that help', 'A hint first. The answer and the reason after a wrong try.', 'A lesson page with four photo cards and questions'],
+  ['speak', 'Speak Studio', 'Copy a line, play a role, talk for a minute. With a recording or with cue cards.', 'Speak Studio with coloured cards for every kind of speaking'],
+  ['games', 'Six games', 'Thinking, arguing, finding mistakes, matching, racing the clock, and Brawl Bits.', 'The games page with six coloured cards'],
+  ['test', 'A level test', 'Fifteen minutes, five skills, and a level at the end.', 'The assessment page with the four rules of the test'],
+  ['pdf', 'PDFs to print', 'Homework, lesson plans, speaking packs and a course map. The answers go only to you.', 'A homework sheet, a lesson plan and a speaking pack'],
+  ['teach', 'Hover Deck and Bolt', 'Behind the Teach button, with a plan for every lesson.', 'A lesson with the teaching tools open']
+].map(([k, h, p, alt]) => `<figure><img src="img/${k}.jpg" width="900" height="600" alt="${alt}" loading="lazy"><figcaption><h3>${h}</h3><p>${p}</p></figcaption></figure>`).join('');
+
+/* ── what the card says ── */
+const val = id => $(id).value.replace(/\s+/g, ' ').trim(), picked = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value, many = (n, w) => `${n} ${w}${+n === 1 ? '' : 's'}`;
+const card = () => ({ name: val('f-name'), arabic: $('f-ar').checked ? val('f-arabic') : '', look: picked('look'), own: val('f-own'), age: val('f-age'), now: $('f-now').value, goal: $('f-goal').value, loves: val('f-loves'), hard: val('f-hard'), weeks: +picked('weeks'), less: +$('f-less').value, min: $('f-min').value, books: val('f-books'), ar: $('f-ar').checked, zh: $('f-zh').checked, speak: picked('speak'), repo: val('f-repo'), more: val('f-more') });
+const MASTER = $('master').textContent;
+function prompt() {
+  const c = card(), you = 'you decide', line = (k, v) => `- **${k}:** ${v || you}`, title = (LOOKS.find(l => l[0] === c.look) || [])[1];
+  const part = ['## 1. This student', '', '*Filled in by the teacher. Where it says "you decide", choose, and tell the teacher what you chose.*', '',
+    line('First name', c.name ? c.name + (c.arabic ? ` (in Arabic: ${c.arabic})` : '') : 'not given yet. Ask for it in your one message of questions'),
+    line('Age, level today, level to reach', [c.age || 'age not given', c.now ? `${c.now} today` : 'level today not sure: plan for the level below the goal, and let the level test show it', `${c.goal} at the end`].join(', ')),
+    line('Help languages', c.ar && c.zh ? 'Arabic and Chinese' : c.ar ? 'Arabic only' : c.zh ? 'Chinese only' : 'none, English only'),
+    line('Loves, studies, dreams about', c.loves), line('Finds hard', c.hard || 'nothing noted'),
+    line('Course', `${many(c.weeks, 'week')}, ${many(c.less, 'lesson')} a week, ${c.min} minutes a lesson`),
+    line('Books or topics behind it', c.books), line('Look', c.look === 'own' ? (c.own ? `my own: ${c.own}. Start from the tested look that is nearest` : you) : `${title} (\`--look=${c.look}\`)`),
+    line('Speaking starts with', c.speak === 'cue' ? 'cue cards, without a microphone (`speak: \'cue\'`)' : 'recording (`speak: \'rec\'`)'),
+    line('Where the work is saved', c.repo || 'no repository yet'), line('Anything else', c.more || 'nothing')].join('\n');
+  const shell = s => s.replace(/["$`\\]/g, ''), words = c.name && /[A-Za-z]/.test(c.name.normalize('NFD')) ? [`"${shell(c.name)}"`, ...(c.arabic ? [`"${shell(c.arabic)}"`] : []), `--look=${c.look === 'own' ? 'reef' : c.look}`].join(' ') : '';
+  let t = MASTER.slice(0, MASTER.indexOf('\n*For the teacher:')) + '\n' + part + '\n\n' + MASTER.slice(MASTER.indexOf('## 2. '));
+  if (words) t = t.replace('"Layla" "ليلى" --look=reef', () => words).replace('Put the student\'s own repository, name and look in the last one. The third word, the name in Arabic, can be left out.', () => 'The last one already has this student\'s name' + (c.look === 'own' ? '' : ' and look') + '. Put the folder of the student\'s own repository in it.');
+  return t.trim() + '\n';
+}
+
+/* ── the welcome screen follows the card ── */
+const SEA = ['diving', 'turtles', 'baking', 'old maps', 'photography', 'boats']; let looked = 'reef', timer = 0;
+function show() {
+  const c = card(), look = c.look === 'own' ? looked : c.look; if (look !== looked || document.documentElement.dataset.look !== look) { looked = look; document.documentElement.dataset.look = look; mandala.restart(); }
+  $('own-box').hidden = c.look !== 'own'; $('ar-box').hidden = !c.ar;
+  const name = c.name || 'Layla', b = $('s-name'); if (b.textContent !== name) { b.textContent = name; b.style.fontSize = name.length > 14 ? '1.15rem' : name.length > 8 ? '1.45rem' : ''; const e = $('emblem'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
+  $('s-hi').textContent = [c.ar && 'أهلاً بك', c.zh && '欢迎'].filter(Boolean).join(' · ');
+  $('t-level').textContent = `${c.now || '?'} → ${c.goal}`; $('t-weeks').textContent = many(c.weeks, 'week'); $('t-less').textContent = many(c.weeks * c.less, 'lesson');
+  document.querySelectorAll('#weeks label').forEach((l, i) => l.classList.toggle('on', i < c.weeks));
+  const mine = c.loves.split(/[,.;\n]| and /).map(x => x.trim()).filter(x => x && x.length < 34).slice(0, 12), w = mine.length ? mine : SEA, once = Array.from({ length: Math.ceil(14 / w.length) }, () => w).flat().map(x => `<span>${esc(x)}</span><span>✦</span>`).join(''); if ($('tick').dataset.w !== w.join()) { $('tick').dataset.w = w.join(); $('tick').innerHTML = once + once; }
+  $('who').hidden = !!(c.name || mine.length); $('stage').setAttribute('aria-label', `The welcome screen of the new app: Welcome, ${name}`);
+  clearTimeout(timer); timer = setTimeout(() => { const o = $('out'), y = o.scrollTop; o.value = prompt(); o.scrollTop = y; }, 120);
+}
+
+/* the mandala of the real app (src/app/95_splash.js), in the colours of the look */
+const mandala = (() => {
+  const cv = $('cv'), ctx = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2; let C = {}, W = 0, H = 0, R = 0, t0 = 0, on = true, last = 0, raf = 0;
+  const RINGS = [['disc', .046, 0, 0, 'verm'], ['ring', .06, .008, 0, 'amber'], ['tri', .07, .128, 16, 'amber orange'], ['ring', .14, .006, 0, 'teal'], ['ticks', .15, .18, 72, 'amber'], ['dots', .195, .0046, 48, 'ink'], ['bars', .21, .246, 40, 'orange jade amber s3'], ['ring', .258, .007, 0, 'line2'], ['ticks', .268, .306, 120, 'orange'], ['tri', .316, .382, 36, 'verm amber teal orange'],
+    ['dots', .399, .0042, 90, 'amber'], ['bars', .415, .468, 64, 's4 s2 orange jade'], ['ring', .482, .009, 0, 'teal'], ['ticks', .495, .543, 180, 'amber'], ['tri', .554, .638, 48, 'orange verm line2 amber'], ['dots', .658, .005, 120, 'ink'], ['bars', .678, .758, 90, 'jade orange s3 amber line2'], ['ticks', .773, .838, 240, 'orange'], ['tri', .853, .958, 60, 'verm amber teal'], ['bars', .973, 1.08, 120, 's4 s2 orange']].map(r => [...r.slice(0, 4), r[4].split(' ')]);
+  const at = (r, a) => [Math.sin(a) * r * R, -Math.cos(a) * r * R];
+  function ring([k, a, b, n, col], i, time) {
+    ctx.save(); ctx.rotate((i % 2 ? -1 : 1) * (.014 + .005 * (i % 3)) * time);
+    col.forEach((name, ci) => {
+      ctx.fillStyle = ctx.strokeStyle = C[name]; ctx.beginPath();
+      if (k === 'disc') { ctx.arc(0, 0, a * R, 0, TAU); ctx.fill(); }
+      if (k === 'ring') { ctx.lineWidth = Math.max(1.5, b * R); ctx.arc(0, 0, a * R, 0, TAU); ctx.stroke(); }
+      if (k === 'ticks') { ctx.lineWidth = 1.4; for (let j = 0; j < n; j++) { ctx.moveTo(...at(a, j / n * TAU)); ctx.lineTo(...at(b, j / n * TAU)); } ctx.stroke(); }
+      if (k === 'dots') { const r = Math.max(1.2, b * R); for (let j = 0; j < n; j++) { const [x, y] = at(a, j / n * TAU); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); } ctx.fill(); }
+      if (k === 'tri') { const h = Math.PI / n * .8; for (let j = ci; j < n; j += col.length) { const q = j / n * TAU; ctx.moveTo(...at(a, q - h)); ctx.lineTo(...at(b, q)); ctx.lineTo(...at(a, q + h)); ctx.closePath(); } ctx.fill(); }
+      if (k === 'bars') { const s = TAU / n, p = s * .14, m = (a + b) / 2 * R; ctx.lineWidth = (b - a) * R; for (let j = ci; j < n; j += col.length) { const q = j * s + p - Math.PI / 2; ctx.moveTo(Math.cos(q) * m, Math.sin(q) * m); ctx.arc(0, 0, m, q, q + s - 2 * p); } ctx.stroke(); }
+    });
+    ctx.restore();
+  }
+  function draw(now) {
+    const time = still ? 40 : (now - t0) / 1000; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H / 2 - 16);
+    RINGS.forEach((r, i) => { const k = still ? 1 : Math.max(0, Math.min(1, (time - i * .04) / .5)); if (!k) return; const e = 1 - (1 - k) ** 3; ctx.save(); ctx.globalAlpha = e; ctx.scale(.85 + .15 * e, .85 + .15 * e); ring(r, i, time); ctx.restore(); });
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(210, Math.min(W, H) * .5)); [[0, 'f2'], [.62, 'dc'], [1, '00']].forEach(([p, a]) => g.addColorStop(p, C.bg + a)); ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 2, H * 2); ctx.restore();
+  }
+  function tick(now) { raf = 0; if (now - last > 30) { last = now; draw(now); } if (on && !still && !document.hidden) raf = requestAnimationFrame(tick); }
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  function size() { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.hypot(W, H) / 2 * 1.02; last = 0; go(); }
+  const colours = () => { const s = getComputedStyle($('stage')); C = Object.fromEntries('bg ink s2 s3 s4 jade verm orange amber teal line2'.split(' ').map(k => [k, s.getPropertyValue('--' + k).trim()])); };
+  const seen = new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) go(); }); seen.observe(cv); const fit = new ResizeObserver(size); fit.observe(cv); document.addEventListener('visibilitychange', go);
+  return { restart() { colours(); t0 = performance.now(); last = 0; go(); } };
+})();
+
+/* ── the card is remembered in this browser ── */
+const KEY = 'sunyur.next.v1', fields = [...document.querySelectorAll('#card input,#card textarea,#card select')], get = () => Object.fromEntries(fields.map(e => [e.id, /checkbox|radio/.test(e.type) ? e.checked : e.value])), put = d => fields.forEach(e => { if (!(e.id in d)) return; if (/checkbox|radio/.test(e.type)) e.checked = !!d[e.id]; else e.value = d[e.id]; });
+const EMPTY = get(); try { put(JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* a private window */ }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(get())); } catch { /* a private window */ } };
+const note = (text, undo) => { const n = $('note'); n.textContent = text; if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Undo'; b.style.marginLeft = '10px'; b.onclick = undo; n.append(b); } };
+for (const kind of ['input', 'change']) $('card').addEventListener(kind, () => { keep(); show(); });
+$('card').addEventListener('submit', e => e.preventDefault());
+$('clear').onclick = () => { const was = get(); put(EMPTY); keep(); show(); note('The card is empty.', () => { put(was); keep(); show(); note('The card is back.'); }); };
+
+/* ── copy and save ── */
+$('copy').onclick = async () => { $('out').value = prompt(); try { await navigator.clipboard.writeText(prompt()); note(card().name ? 'Copied. Now paste it into a new Claude Code chat.' : 'Copied, but without a name. Claude will ask you for it.'); } catch { $('out').focus(); $('out').select(); note('Press Ctrl C, or Command C on a Mac, to copy it.'); } };
+let dl = null; if (window.claude?.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => { });
+$('save').onclick = async () => {
+  if (!dl) { note('Saving works when the page is open on claude.ai. Copy the prompt instead.'); return; }
+  try { await dl.save({ filename: `Master prompt${card().name ? ' - ' + card().name.replace(/[\\/:*?"<>|]/g, '') : ''}.md`, data: new Blob([prompt()], { type: 'text/markdown' }) }); note('Saved. Attach the file to a new Claude Code chat.'); } catch (e) { note(e?.code === 'declined' ? 'Nothing was saved.' : 'The file could not be saved here. Copy the prompt instead.'); }
+};
+mandala.restart(); show();
+}
+</script>
+</body>
+</html>

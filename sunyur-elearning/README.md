@@ -28,6 +28,9 @@ Then open http://127.0.0.1:8765 in a browser.
 | `assets/` | Everything the page loads: 89 photos, 190 recordings, 85 PDFs with small previews, the translator's dictionary and the Brawl Bits game |
 | `assets/teach/` | What the Teach button adds for this course: a plan for each lesson, the stickers and the Word card |
 | `tools/` | Scripts that build, check and test the app, and make recordings, PDFs, lesson plans for Bolt and stickers |
+| `MASTER_PROMPT.md` | The prompt that builds the next student's course from this one |
+| `starter/` | What a new course starts with: the sample week with an invented student, and six sets of colours (`starter/looks/`) |
+| `next-student/` | The page that fills in the master prompt and shows the new welcome screen at the same time |
 | `teacher-keys/` | For the teacher: the answers to all 60 homework sheets, `pdf/keys.pdf` for Weeks 1 to 4 and `pdf/keys_5-12.pdf` for Weeks 5 to 12, with the private page that offers them. Murphy's app has no link to them |
 | `PLAN.md` | The plan for Weeks 5 to 12 |
 | `Murphy_Feelings_in_Colour_Homework.pdf` | Extra homework: 40 words for feelings, each with three colours to choose from |
@@ -56,6 +59,21 @@ The button is in `src/app/92_teach.js`. Pressing it loads two folders and change
 - **Lesson plans:** `plans.js` comes from the lessons and from the lesson plan PDFs, through `node tools/build_teach.js`. A new word also needs its beats in `tools/data/beats.json`. The script names the words that have none.
 - **Stickers:** `stickers.js` is drawn by `python3 tools/build_stickers.py` (needs `pip install fonttools brotli uharfbuzz`).
 - **The teacher's notes** stay in the teacher's own browser. They are saved under the name of the page, from `teachPage()`, so do not rename pages.
+
+## A course for the next student
+
+[MASTER_PROMPT.md](MASTER_PROMPT.md) is made for a new Claude Code chat: fill in part 1, paste it, attach the book pages. By hand, the first step is this command, run in this folder:
+
+```bash
+node tools/new_student.js ../../next-course "Layla" "ليلى" --look=reef
+```
+
+It writes a complete app into the new folder: the code of this app, Hover Deck and Bolt, and a sample course of one week. Nothing in this folder changes. The looks are `arcade`, `blossom`, `garden`, `medina`, `reef` and `studio`, which is Murphy's.
+
+- In the new folder, `node tools/ready.js` says what is still to do.
+- What differs from student to student is in one file, `src/content/01_course.js`: name, levels, weeks, help languages, the home page. `tools/course.js` hands it to the tests and the PDF scripts, so the same tools work for Murphy and for every new course.
+- Did you change the app here? Then run `new_student.js` once into an empty folder. If a place in the code no longer looks the way the script expects, it names that place and writes nothing.
+- After a change to the prompt, a look or the page, `python3 next-student/build.py` puts the page together again in `next-student/site/`.
 
 ## Put a change live
 

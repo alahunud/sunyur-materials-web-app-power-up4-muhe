@@ -1,20 +1,20 @@
-/* Bolt's lesson plans. One plan for each of the 60 lessons, with the real stages of the app and the minutes of the lesson plan PDFs.
+/* Bolt's lesson plans. One plan for each lesson, with the real stages of the app and the minutes of the lesson plan PDFs.
 
      node tools/build_teach.js        writes assets/teach/plans.js      (needs pdftotext, from poppler)
 
    Run it again after a lesson or a lesson plan PDF changes. The page loads the file only while the teacher's tools are on. */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const { loadSY } = require('./load_content.js');
-const ROOT = path.join(__dirname, '..'), PLANS = path.join(ROOT, 'assets', 'pdf', 'plans'), SY = loadSY();
+const { SY, C, last } = require('./course.js');
+const ROOT = path.join(__dirname, '..'), PLANS = path.join(ROOT, 'assets', 'pdf', 'plans');
 
 /* the app's stages: the name on the page, and the kind of step for Bolt (the kinds of its own are in assets/teach/index.js) */
 const STAGE = { warm: ['Warm-up', 'warm'], listen: ['Listen', 'listen'], read: ['Read', 'read'], vocab: ['Vocabulary', 'words'], grammar: ['Grammar spotlight', 'teach'], practice: ['Practice', 'practise'], produce: ['Your turn', 'turn'], mission: ['Mission', 'make'], sounds: ['Sounds and spelling', 'words'], check: ['Checkpoint', 'check'], culture: ['Culture', 'read'], science: ['Science link', 'teach'] };
-const HEADS = { SUPPORT: 'support', 'STRETCH(B1)': 'stretch', EXITTICKET: 'exit', THINKHARDER: 'think' }, OTHER = /^(LESSONOBJECTIVES|KEYLANGUAGE|MATERIALS|STAGETIMEWHATHAPPENSINTHEAPP|HOMEWORK|SPEAKINGTASK\(.*|CUE-CARDCONVERSATION.*|SPEAKSTUDIO.*|NOTESAFTERTHELESSON|•|SunyureLearning.*|Sunyure-Learning.*)$/;
+const HEADS = { SUPPORT: 'support', ['STRETCH(' + C.goal.toUpperCase() + ')']: 'stretch', EXITTICKET: 'exit', THINKHARDER: 'think' }, OTHER = /^(LESSONOBJECTIVES|KEYLANGUAGE|MATERIALS|STAGETIMEWHATHAPPENSINTHEAPP|HOMEWORK|SPEAKINGTASK\(.*|CUE-CARDCONVERSATION.*|SPEAKSTUDIO.*|NOTESAFTERTHELESSON|•|SunyureLearning.*|Sunyure-Learning.*)$/;
 const EXIT = 3; // minutes for the exit ticket, taken from the last stage: the lesson plans give it no time of its own
 
 /* minutes and teaching notes, read from the lesson plan PDFs the teacher has */
 const pdf = {};
-for (let w = 1; w <= 12; w++) {
+for (let w = 1; w <= last; w++) {
   const text = execFileSync('pdftotext', ['-raw', path.join(PLANS, `Lesson_Plans_Week${w}.pdf`), '-'], { encoding: 'utf8' });
   for (const page of text.split('\f')) {
     const id = /Week \d+ · Lesson (\d+)\.(\d+)/.exec(page); if (!id) continue;
@@ -27,7 +27,7 @@ for (let w = 1; w <= 12; w++) {
   }
 }
 
-const EX = { 't.listen': 'listening', 't.grammar': 'grammar practice', 't.vocab': 'word practice', 't.words': 'word order', 't.write': 'writing', 't.time': 'clock practice', 't.comp': 'questions about the text', 't.b1': 'the B1 challenge', 't.sounds': 'listen and choose', 't.rules': 'rules', 't.seq': 'put it in order', 't.mind': 'a mind map', 't.check': 'the unit checkpoint', 't.review': 'mixed review', 't.exam': 'exam practice', 't.warm': 'think first' };
+const EX = { 't.listen': 'listening', 't.grammar': 'grammar practice', 't.vocab': 'word practice', 't.words': 'word order', 't.write': 'writing', 't.time': 'clock practice', 't.comp': 'questions about the text', 't.b1': `the ${C.goal} challenge`, 't.sounds': 'listen and choose', 't.rules': 'rules', 't.seq': 'put it in order', 't.mind': 'a mind map', 't.check': 'the unit checkpoint', 't.review': 'mixed review', 't.exam': 'exam practice', 't.warm': 'think first' };
 const wordsOf = b => b.items.map(i => (typeof i === 'string' ? i : b.b === 'gallery' ? i[1].replace(/^[a-z]\s{2,}/, '') : i.w || i.en)), en = x => (typeof x === 'string' ? x : x.en);
 const grammar = {}; SY.toolkit.forEach(g => { grammar[g.key] = en(g.title).replace(/^(Grammar spotlight|Sounds): /, ''); });
 const end = s => (/[.?!…"]$/.test(s) ? s : s + '.');
