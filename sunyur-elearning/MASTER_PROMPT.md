@@ -22,7 +22,7 @@ Build a complete English course app for this one student, starting from an app t
 
 The app, its teaching tools, its tests and its scripts are finished. Use them as they are. Do not rebuild the app from this description, and do not write a second version of something it already has. Your work is the student's world: the texts, the tasks, the pictures and the colours.
 
-Is this student's course already in the repository from part 1? Then read its `PLAN.md` and carry on from the first line without a tick.
+Is this student's course already there, in the repository from part 1 or in the one this chat was opened with? Then read its `PLAN.md` and carry on from the first line without a tick.
 
 Work through parts 4 to 10 without stopping for permission. Ask only about something you cannot find out and that would be hard to change later: one message, three questions at most.
 
@@ -40,7 +40,7 @@ In the first course, a design student joins a touring show as its designer and f
 
 ## 4. Get the app
 
-Run these in a folder beside the student's repository. The first two fetch the first course, 33 MB, without its recordings and PDFs:
+Run these in a folder beside the student's repository. The first two fetch the first course, about 20 MB, without its recordings and PDFs:
 
 ```bash
 git clone -q --depth 1 --filter=blob:none --sparse https://github.com/alahunud/sunyur-materials-web-app-power-up4-muhe first-course
@@ -70,7 +70,7 @@ The first command puts the app together as `assets/index.html`. The second says 
 
 - The first course is there to read and to learn from. Never change it.
 - In its folder, `node tools/shape.js` prints the outline of all 60 lessons, and `node tools/blockex.js` prints one example of every lesson part and exercise. Copy its forms. Its texts belong to Murphy.
-- If you cannot reach GitHub, say so and ask the teacher for the repository as a zip file.
+- Is the download refused? Add the repository to this chat for reading, if you have a tool for that (`add_repo`). If that fails too, ask the teacher for it as a zip file.
 
 ## 5. Plan it on one page
 

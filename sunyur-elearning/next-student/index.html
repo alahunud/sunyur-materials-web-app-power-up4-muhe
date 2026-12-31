@@ -180,8 +180,8 @@ footer{background:var(--bg2)}footer .in{display:flex;flex-wrap:wrap;gap:8px 26px
 <section class="band b3"><div class="in">
   <h2>One app, a new world for every student</h2>
   <div class="worlds">
-    <figure><img src="img/murphy.jpg" width="1400" height="875" alt="The home page of the first course, in amber, tomato red and teal: Let's practise English, your way" loading="lazy"><figcaption><h3>Murphy studies graphic design</h3><p>The first course. A touring show needs a designer, and every week adds a page to the Tour Book.</p></figcaption></figure>
-    <figure><img src="img/layla.jpg" width="1400" height="875" alt="The home page of the sample course, in sea colours: Let's practise English, your way, with a photo of a diver" loading="lazy"><figcaption><h3>Layla loves the sea</h3><p>The sample inside the kit. Layla is invented: a reporter on a research boat who fills a Logbook.</p></figcaption></figure>
+    <figure><img src="img/murphy.jpg" width="1400" height="875" alt="The home page of the first course, in amber, tomato red and teal: Let's practise English, your way" loading="lazy"><figcaption><h3>Murphy studies graphic design</h3><p>The first course. A touring show needs a designer, and every week adds a page to the Tour Book. <a href="https://claude.ai/artifact/HEetkiywTt7TFaxXDfsN5X" target="_blank" rel="noopener">Open the live app</a></p></figcaption></figure>
+    <figure><img src="img/layla.jpg" width="1400" height="875" alt="The home page of the sample course, in sea colours: Let's practise English, your way, with a photo of a diver" loading="lazy"><figcaption><h3>Layla loves the sea</h3><p>The sample week that every new course starts from. Layla is invented: a reporter on a research boat who fills a Logbook. <a href="https://claude.ai/artifact/YNEeiFkvMCK8afTUNTDEf2" target="_blank" rel="noopener">Open the sample</a></p></figcaption></figure>
   </div>
 </div></section>
 
@@ -190,7 +190,7 @@ footer{background:var(--bg2)}footer .in{display:flex;flex-wrap:wrap;gap:8px 26px
   <div class="shots" id="shots"></div>
 </div></section>
 </main>
-<footer class="band" style="padding-block:0"><div class="in"><a href="https://claude.ai/artifact/HEetkiywTt7TFaxXDfsN5X" target="_blank" rel="noopener">Murphy's live app</a><a href="https://claude.ai/artifact/731JPyvBRGkuYNSq4DfeJY" target="_blank" rel="noopener">The prompt for Hover Deck and Bolt</a><a href="https://github.com/alahunud/sunyur-materials-web-app-power-up4-muhe" target="_blank" rel="noopener">All files on GitHub</a></div></footer>
+<footer class="band" style="padding-block:0"><div class="in"><a href="https://claude.ai/artifact/731JPyvBRGkuYNSq4DfeJY" target="_blank" rel="noopener">The prompt for Hover Deck and Bolt</a><a href="https://github.com/alahunud/sunyur-materials-web-app-power-up4-muhe" target="_blank" rel="noopener">All files on GitHub</a></div></footer>
 
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script type="text/plain" id="master">/*PROMPT*/</script>
@@ -299,8 +299,9 @@ $('clear').onclick = () => { const was = get(); put(EMPTY); keep(); show(); note
 
 /* ── copy and save ── */
 $('copy').onclick = async () => { $('out').value = prompt(); try { await navigator.clipboard.writeText(prompt()); note(card().name ? 'Copied. Now paste it into a new Claude Code chat.' : 'Copied, but without a name. Claude will ask you for it.'); } catch { $('out').focus(); $('out').select(); note('Press Ctrl C, or Command C on a Mac, to copy it.'); } };
-let dl = null; if (window.claude?.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => { });
+let dl = null; const asked = window.claude?.use ? window.claude.use('downloads').then(d => (dl = d), () => null) : Promise.resolve(null); // claude.ai can take a moment to answer
 $('save').onclick = async () => {
+  if (!dl) await Promise.race([asked, new Promise(r => setTimeout(r, 4000))]);
   if (!dl) { note('Saving works when the page is open on claude.ai. Copy the prompt instead.'); return; }
   try { await dl.save({ filename: `Master prompt${card().name ? ' - ' + card().name.replace(/[\\/:*?"<>|]/g, '') : ''}.md`, data: new Blob([prompt()], { type: 'text/markdown' }) }); note('Saved. Attach the file to a new Claude Code chat.'); } catch (e) { note(e?.code === 'declined' ? 'Nothing was saved.' : 'The file could not be saved here. Copy the prompt instead.'); }
 };

@@ -30,7 +30,7 @@ Then open http://127.0.0.1:8765 in a browser.
 | `tools/` | Scripts that build, check and test the app, and make recordings, PDFs, lesson plans for Bolt and stickers |
 | `MASTER_PROMPT.md` | The prompt that builds the next student's course from this one |
 | `starter/` | What a new course starts with: the sample week with an invented student, and six sets of colours (`starter/looks/`) |
-| `next-student/` | The page that fills in the master prompt and shows the new welcome screen at the same time |
+| `next-student/` | The teacher's page that fills in the master prompt and shows the new welcome screen at the same time |
 | `teacher-keys/` | For the teacher: the answers to all 60 homework sheets, `pdf/keys.pdf` for Weeks 1 to 4 and `pdf/keys_5-12.pdf` for Weeks 5 to 12, with the private page that offers them. Murphy's app has no link to them |
 | `PLAN.md` | The plan for Weeks 5 to 12 |
 | `Murphy_Feelings_in_Colour_Homework.pdf` | Extra homework: 40 words for feelings, each with three colours to choose from |
@@ -62,7 +62,9 @@ The button is in `src/app/92_teach.js`. Pressing it loads two folders and change
 
 ## A course for the next student
 
-[MASTER_PROMPT.md](MASTER_PROMPT.md) is made for a new Claude Code chat: fill in part 1, paste it, attach the book pages. By hand, the first step is this command, run in this folder:
+[MASTER_PROMPT.md](MASTER_PROMPT.md) is made for a new Claude Code chat: fill in part 1, paste it, attach the book pages. Two private pages, which only the teacher can open, help with it: [the card that fills in the prompt](https://claude.ai/artifact/7WsBhhe2oQWQWbXxBVY5Mi) and [the finished sample week](https://claude.ai/artifact/YNEeiFkvMCK8afTUNTDEf2).
+
+By hand, the first step is this command, run in this folder:
 
 ```bash
 node tools/new_student.js ../../next-course "Layla" "ليلى" --look=reef
@@ -71,7 +73,7 @@ node tools/new_student.js ../../next-course "Layla" "ليلى" --look=reef
 It writes a complete app into the new folder: the code of this app, Hover Deck and Bolt, and a sample course of one week. Nothing in this folder changes. The looks are `arcade`, `blossom`, `garden`, `medina`, `reef` and `studio`, which is Murphy's.
 
 - In the new folder, `node tools/ready.js` says what is still to do.
-- What differs from student to student is in one file, `src/content/01_course.js`: name, levels, weeks, help languages, the home page. `tools/course.js` hands it to the tests and the PDF scripts, so the same tools work for Murphy and for every new course.
+- The settings of a student are in one file, `src/content/01_course.js`: name, levels, weeks, help languages, the home page. `tools/course.js` hands it to the tests and the PDF scripts, so the same tools work for Murphy and for every new course.
 - Did you change the app here? Then run `new_student.js` once into an empty folder. If a place in the code no longer looks the way the script expects, it names that place and writes nothing.
 - After a change to the prompt, a look or the page, `python3 next-student/build.py` puts the page together again in `next-student/site/`.
 
