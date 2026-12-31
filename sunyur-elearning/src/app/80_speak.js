@@ -195,7 +195,7 @@ function vSpeak() {
   const S = SPX(), K = SYD.speak, cue = spMode() === 'cue'; const mins = Math.max(0, Math.round((S.sec || 0) / 60)); const days = Object.keys(S.days).length;
   const rescue = K.rescue.map(x => `<button type="button" class="chip" data-act="say" data-say="${esc(x)}" lang="en" dir="ltr">${ico('vol')} ${esc(x)}</button>`).join('');
   return `<div class="wrap page"><div class="grid" style="gap:.6rem"><p class="eyebrow">${t('nav.speak')}</p><h1 class="h-xl">${t('sp.title')}</h1><p class="lead">${t('sp.lead')}</p>
-    <p class="row" style="gap:.5rem"><span class="sticker" style="background:var(--teal)">${t('sp.pts')}: <span id="sp-pts">${voicePts()}</span></span><span class="sticker" style="background:var(--amber)">${t('sp.mins', { n: mins })}</span><span class="sticker" style="background:var(--s3)">${t('sp.days', { n: days })}</span></p></div>
+    <p class="row" style="gap:.5rem"><span class="sticker" style="background:var(--teal)">${t('sp.pts')}: <span id="sp-pts">${voicePts()}</span></span><span class="sticker" style="background:var(--amber)">${t('sp.mins', { n: mins })}</span><span class="sticker soft" style="background:var(--s3)">${t('sp.days', { n: days })}</span></p></div>
     <section class="card modepanel${cue ? ' cue' : ''}"><div class="row" style="justify-content:space-between"><h2 class="h-md">${ico(cue ? 'cards' : 'mic')} ${t('sp.mode.t')}</h2>${modeSwitch(false)}</div><p>${t('sp.mode.' + (cue ? 'cue' : 'rec') + '.d')}</p></section>
     <section class="card rescue"><h2 class="h-md">${ico('chat')} ${t('sp.rescue.t')}</h2><p class="muted">${t('sp.rescue.d')}</p><div class="row" style="gap:.4rem">${rescue}</div></section>
     <div class="grid gcards">
@@ -259,8 +259,8 @@ function vTalk() {
   const x = T.find(z => z.id === f.id), k = T.indexOf(x), nx = T[k + 1];
   return `<div class="wrap page"><div class="col grid" style="gap:1.1rem">${spTop(`<button type="button" class="btn sm ghost" data-act="talkback">${ico('left', 'flip')}${t('sp.talk.t')}</button>`)}
     <div class="grid" style="gap:.35rem"><p class="eyebrow">${t('week', { n: x.wk })}</p><h1 class="h-xl" lang="en" dir="ltr">${esc(x.title)}</h1><p class="lead" lang="en" dir="ltr">${esc(x.p)}</p></div>
-    <div class="card"><p class="eyebrow">${t('sp.frames')}</p><div class="frames" lang="en" dir="ltr">${x.f.map(z => `<span class="frame">${esc(z)}</span>`).join('')}</div><p class="eyebrow" style="margin-top:.8rem">${t('sp.keywords')}</p><div class="frames" lang="en" dir="ltr">${x.w.map(z => `<span class="frame kw">${esc(z)}</span>`).join('')}</div></div>
-    <div class="card talkrec"><p class="muted">${HOW('sp.talk.go')}</p>${recHTML('ta.' + x.id, { goal: 60, model: x.m, keys: x.w })}</div>
+    <div class="card pad"><p class="eyebrow">${t('sp.frames')}</p><div class="frames" lang="en" dir="ltr">${x.f.map(z => `<span class="frame">${esc(z)}</span>`).join('')}</div><p class="eyebrow" style="margin-top:.8rem">${t('sp.keywords')}</p><div class="frames" lang="en" dir="ltr">${x.w.map(z => `<span class="frame kw">${esc(z)}</span>`).join('')}</div></div>
+    <div class="card pad talkrec"><p class="muted">${HOW('sp.talk.go')}</p>${recHTML('ta.' + x.id, { goal: 60, model: x.m, keys: x.w })}</div>
     <div class="row" style="justify-content:space-between"><button type="button" class="btn ghost" data-act="talkback">${t('sp.talk.all')}</button>${nx ? `<button type="button" class="btn" data-act="talkopen" data-id="${nx.id}">${t('g.next')}${ico('right', 'flip')}</button>` : ''}</div></div></div>`;
 }
 
@@ -271,8 +271,8 @@ function vPic() {
   return `<div class="wrap page"><div class="col grid" style="gap:1.1rem">${spBack()}<div class="grid" style="gap:.4rem"><h1 class="h-xl">${t('sp.pic.t')}</h1><p class="lead">${HOW('sp.pic.how')}</p></div>
     <div class="pthumbs">${thumbs}</div>
     <figure class="picbig"><img src="${imgSrc(p.img)}" alt="" style="object-position:${p.pos || 'center'}"></figure>
-    <div class="card"><ol class="steps3" lang="en" dir="ltr">${SYD.speak.picSteps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="eyebrow">${t('sp.keywords')}</p><div class="frames" lang="en" dir="ltr">${p.w.map(z => `<span class="frame kw">${esc(z)}</span>`).join('')}</div></div>
-    <div class="card">${recHTML('pi.' + p.id, { goal: 30, model: p.m, keys: p.w })}</div>
+    <div class="card pad"><ol class="steps3" lang="en" dir="ltr">${SYD.speak.picSteps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="eyebrow">${t('sp.keywords')}</p><div class="frames" lang="en" dir="ltr">${p.w.map(z => `<span class="frame kw">${esc(z)}</span>`).join('')}</div></div>
+    <div class="card pad">${recHTML('pi.' + p.id, { goal: 30, model: p.m, keys: p.w })}</div>
     <div class="row" style="justify-content:space-between"><button type="button" class="btn ghost" data-act="pistep" data-d="-1">${ico('left', 'flip')}${t('g.prev')}</button><button type="button" class="btn" data-act="pistep" data-d="1">${t('g.next')}${ico('right', 'flip')}</button></div></div></div>`;
 }
 
@@ -293,7 +293,7 @@ function vSound() {
         <div class="row" style="gap:.6rem">${it.w.map((w, k) => `<button type="button" class="btn lg ${ans ? (k === it.t ? 'teal' : k === q.pick ? 'verm' : 'ghost') : 'ghost'}" data-act="sopick" data-k="${k}" lang="en" dir="ltr"${ans ? ' disabled' : ''}>${esc(w)}</button>`).join('')}</div>
         ${ans ? `<div class="row"><p class="status ${q.pick === it.t ? 'ok' : ''}">${q.pick === it.t ? t('sp.right') : t('sp.nope')}</p><button type="button" class="btn sm ghost" data-act="say" data-say="${esc(it.w[0])}">${ico('vol')}${esc(it.w[0])}</button><button type="button" class="btn sm ghost" data-act="say" data-say="${esc(it.w[1])}">${ico('vol')}${esc(it.w[1])}</button></div>${recHTML('so.q.' + g.id + '.' + q.i, { target: it.w[0] + ' ' + it.w[1] })}<div class="row"><button type="button" class="btn" data-act="sonext">${t('g.next')}${ico('right', 'flip')}</button></div>` : ''}`;
     }
-    body = `<div class="row" style="gap:.4rem">${chips}</div><div class="card"><h2 class="h-md" lang="en" dir="ltr">${esc(g.title)}</h2><p class="tip">${ico('info')}<span lang="en" dir="ltr">${esc(g.note)}</span></p><div class="pairs" lang="en" dir="ltr">${g.pairs.map(p => `<span>${esc(p[0])} · ${esc(p[1])}</span>`).join('')}</div></div><div class="card grid" style="gap:.8rem">${qh}</div>`;
+    body = `<div class="row" style="gap:.4rem">${chips}</div><div class="card pad"><h2 class="h-md" lang="en" dir="ltr">${esc(g.title)}</h2><p class="tip">${ico('info')}<span lang="en" dir="ltr">${esc(g.note)}</span></p><div class="pairs" lang="en" dir="ltr">${g.pairs.map(p => `<span>${esc(p[0])} · ${esc(p[1])}</span>`).join('')}</div></div><div class="card pad">${qh}</div>`;
   } else if (S.tab === 'ed') {
     const q = S.q; let qh = '';
     if (!q || q.kind !== 'ed') qh = `<button type="button" class="btn lg" data-act="soed">${ico('play')}${t('sp.s.start')}</button>`;
@@ -301,7 +301,7 @@ function vSound() {
     else { const it = q.list[q.i]; const ans = q.pick != null;
       qh = `<p class="eyebrow">${q.i + 1}/${q.list.length}</p><div class="row"><button type="button" class="btn lg" data-act="say" data-say="${esc(it.w)}">${ico('vol')}${t('sp.s.hear')}</button>${ans ? `<b class="bigword" lang="en" dir="ltr">${esc(it.w)}</b>` : ''}</div><p class="muted">${t('sp.s.ending')}</p>
         <div class="row" style="gap:.6rem">${['t', 'd', 'id'].map(s => `<button type="button" class="btn lg ${ans ? (s === it.s ? 'teal' : s === q.pick ? 'verm' : 'ghost') : 'ghost'}" data-act="soedpick" data-s="${s}" dir="ltr"${ans ? ' disabled' : ''}>/${s === 'id' ? 'ɪd' : s}/</button>`).join('')}</div>${ans ? `<div class="row"><p class="status ${q.pick === it.s ? 'ok' : ''}">${q.pick === it.s ? t('sp.right') : t('sp.nope')}</p><button type="button" class="btn" data-act="soednext">${t('g.next')}${ico('right', 'flip')}</button></div>` : ''}`; }
-    body = `<div class="card"><p class="tip">${ico('info')}<span>${t('sp.s.ed.note')}</span></p><div class="edcols" lang="en" dir="ltr">${K.ed.map(g => `<div><b dir="ltr">/${g.s === 'id' ? 'ɪd' : g.s}/</b>${g.t.map(w => `<button type="button" class="chip" data-act="say" data-say="${w}">${ico('vol')}${w}</button>`).join('')}</div>`).join('')}</div></div><div class="card grid" style="gap:.8rem">${qh}</div>`;
+    body = `<div class="card pad"><p class="tip">${ico('info')}<span>${t('sp.s.ed.note')}</span></p><div class="edcols" lang="en" dir="ltr">${K.ed.map(g => `<div><b dir="ltr">/${g.s === 'id' ? 'ɪd' : g.s}/</b>${g.t.map(w => `<button type="button" class="chip" data-act="say" data-say="${w}">${ico('vol')}${w}</button>`).join('')}</div>`).join('')}</div></div><div class="card pad">${qh}</div>`;
   } else {
     body = `<div class="grid" style="gap:.8rem">${K.twisters.map((x, i) => `<div class="card tw"><div class="row" style="justify-content:space-between"><b class="bigline sm" lang="en" dir="ltr">${esc(x.t)}</b><span class="sticker sm">${esc(x.note)}</span></div><div class="row"><button type="button" class="btn sm" data-act="say" data-say="${esc(x.t)}">${ico('vol')}${t('sp.listen')}</button></div>${recHTML('tw' + i, { target: x.t })}</div>`).join('')}</div>`;
   }

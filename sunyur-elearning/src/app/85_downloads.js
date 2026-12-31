@@ -14,7 +14,7 @@ function studyTabs(active) {
 }
 function docCard(d, i) {
   const tone = TONEVAR[d.tone] || (/^c\d{1,2}$/.test(d.tone) ? d.tone : 'c4');
-  return `<article class="dcard card" style="--dt:var(--${tone})"><div class="dth"><img src="${d.thumb}" alt="First page of ${esc(d.title)}" loading="lazy"></div>
+  return `<article class="dcard card" style="--dt:var(--${tone});--on-tone:var(${tone[0] === 's' ? '--ink' : `--on-${tone},var(--on-accent)`})"><div class="dth"><img src="${d.thumb}" alt="First page of ${esc(d.title)}" loading="lazy"></div>
     <div class="dbody"><span class="sticker">${esc(d.badge)}</span><h3 lang="en" dir="ltr">${esc(d.title)}</h3><p class="dsub" lang="en" dir="ltr">${esc(d.sub)}</p><p class="dpg">${dpages(d.pages)}</p>
       <div class="row"><button type="button" class="btn sm" data-act="dlsave" data-i="${i}">${ico('book')}${t('dl.btn')}</button><a class="btn sm ghost" href="${d.file}" target="_blank" rel="noopener">${t('dl.open')}</a></div><p class="dlmsg" id="dlm-${i}" role="status"></p></div></article>`;
 }

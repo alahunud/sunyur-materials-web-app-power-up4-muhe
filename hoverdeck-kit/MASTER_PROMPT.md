@@ -132,7 +132,9 @@ Then use it as a teacher would. It is finished when all of this is true:
 
 ## 9. Publish it
 
-**On claude.ai.** Publish from files and keep every path: the ebook, its own files and the whole `hoverdeck` folder. Nothing else from the kit is needed. Then declare `downloads: true, tts: {}, sample: {}, microphone: {}` together with everything the ebook already declares, because a new declaration replaces the old one. If one of them is refused, leave it out: the Deck works without it.
+**On claude.ai.** Publish from files and keep every path: the ebook, its own files and the whole `hoverdeck` folder. Nothing else from the kit is needed. Then declare `downloads: true, tts: {}, sample: {}` together with everything the ebook already declares, because a new declaration replaces the old one. If one of them is refused, leave it out: the Deck works without it.
+
+**Leave the microphone out.** Do not declare `microphone: {}`. claude.ai can refuse a public link for a page that declares it, and students without an account need that link. Only "Listen to the room" on the voice level card uses it, and the teacher can set that level by hand. Add it only if the teacher asks for it and the ebook will never need a public link.
 
 **An ebook that is already live.** Read the live version first. Republish to the same link only if the teacher asked you to change the live ebook. The same link keeps the students' saved work. If they did not ask, publish a separate copy.
 

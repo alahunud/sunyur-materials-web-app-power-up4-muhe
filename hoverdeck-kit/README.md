@@ -234,7 +234,8 @@ Notes hold on to the block of text they were made on. They find it by its `id` o
 | `downloads: true` | Saving pictures, PDFs and notes | A message says saving is not available |
 | `tts: {}` | "Say it" in a natural voice | The browser's own voice |
 | `sample: {}` | "Draft a plan with Claude" | The button is not shown |
-| `microphone: {}` | "Listen to the room" on the voice level card | The levels are set by hand |
+
+Leave out `microphone: {}`. claude.ai can refuse a public link for a page that declares it. Only "Listen to the room" on the voice level card uses it, and without it the level is set by hand. Add it only to an ebook that will never need a public link.
 
 **On any other website**, upload the ebook and the `hoverdeck` folder. It works from any host over https. If the site sets a content security policy, allow its own scripts, styles and workers, `blob:` and `data:` pictures, `blob:` media, and `fonts.googleapis.com` with `fonts.gstatic.com`, or set `fonts: false`.
 

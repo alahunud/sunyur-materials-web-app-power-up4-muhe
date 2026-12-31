@@ -60,7 +60,7 @@ function vThink() {
     <div class="row" style="gap:.4rem">${chips}</div>
     <div class="row" style="justify-content:space-between"><span class="sticker" id="tl-pts" style="background:var(--teal)">${t('g.pts', { n: Math.round(st.s * 2) })}</span><span class="muted" style="font-size:.9rem">${t('g.why')}</span></div>
     <div class="dots" id="tl-dots">${thinkDots()}</div>
-    <div class="deck ${cat.tone}"><span class="sticker" style="background:var(--${cat.tone === 'blush' ? 's3' : cat.tone})">${esc(tl(cat.title))}</span>${renderItem(it, TL.i + 1)}</div>
+    <div class="deck ${cat.tone}"><span class="sticker${cat.tone === 'blush' ? ' soft' : ''}" style="background:var(--${cat.tone === 'blush' ? 's3' : cat.tone})">${esc(tl(cat.title))}</span>${renderItem(it, TL.i + 1)}</div>
     ${all ? `<div class="donebox card"><h2 class="h-md">${t('g.finished')}</h2></div>` : ''}
     <div class="lfoot"><button type="button" class="btn ghost" data-act="tlprev"${TL.i === 0 ? ' disabled' : ''}>${ico('left', 'flip')}${t('g.prev')}</button><button type="button" class="btn" data-act="tlnext"${TL.i >= list.length - 1 ? ' disabled' : ''}>${t('g.next')}${ico('right', 'flip')}</button></div></div></div>`;
 }
@@ -159,7 +159,7 @@ function vPairs() {
   const win = PR.over ? `<div class="donebox card"><h2 class="h-md">${t('p.win', { m: PR.moves })}</h2><p>${'★'.repeat(PR.moves <= PR.n + 3 ? 3 : PR.moves <= PR.n + 7 ? 2 : 1)} · ${mmss(PR.secs)}</p><div class="row"><button type="button" class="btn" data-act="prnew" data-n="${PR.n}">${t('g.again')}</button></div></div>` : '';
   return `<div class="wrap page"><div class="col grid" style="gap:1.2rem">${backBtn()}<div class="grid" style="gap:.5rem"><h1 class="h-xl">${t('g.pairs.t')}</h1><p class="lead">${t('p.tap')}</p></div>
     <div class="row" style="justify-content:space-between"><div class="seg"><button type="button" data-act="prnew" data-n="6" aria-pressed="${PR.n === 6}">${t('p.easy')}</button><button type="button" data-act="prnew" data-n="8" aria-pressed="${PR.n === 8}">${t('p.normal')}</button></div>
-    <span class="sticker" style="background:var(--s2)">${t('p.moves')}: <b id="pr-moves">${PR.moves}</b> · ${t('p.time')}: <b id="pr-time">${mmss(PR.secs)}</b>${best ? ' · ' + t('g.best', { n: best }) : ''}</span></div>
+    <span class="sticker soft" style="background:var(--s2)">${t('p.moves')}: <b id="pr-moves">${PR.moves}</b> · ${t('p.time')}: <b id="pr-time">${mmss(PR.secs)}</b>${best ? ' · ' + t('g.best', { n: best }) : ''}</span></div>
     <div class="pgrid2 n${PR.n}" id="pr-grid">${prGrid()}</div>${win}</div></div>`;
 }
 function prFlip(i) {
@@ -190,7 +190,7 @@ function spQuestion() {
 function spBody() {
   const q = SP.q;
   const media = q.kind === 'clock' ? `<div class="spm clock">${clockSVG(q.tm, 'lg')}</div>` : `<div class="spm"><img src="${imgSrc(q.key)}" alt=""></div>`;
-  return `<div class="sphud"><span class="sticker" style="background:var(--s4)">${t('s.score')}: <b>${SP.score}</b></span><span class="sticker" style="background:var(--s2)">${t('s.streak')}: <b>${SP.streak}</b></span><span class="sticker${SP.left <= 10 ? ' low' : ''}" style="background:var(--s3)">${t('s.left')}: <b>${SP.left}</b></span></div>
+  return `<div class="sphud"><span class="sticker soft" style="background:var(--s4)">${t('s.score')}: <b>${SP.score}</b></span><span class="sticker soft" style="background:var(--s2)">${t('s.streak')}: <b>${SP.streak}</b></span><span class="sticker soft${SP.left <= 10 ? ' low' : ''}" style="background:var(--s3)">${t('s.left')}: <b>${SP.left}</b></span></div>
     <p class="eyebrow">${t(q.kind === 'clock' ? 's.time' : 's.what')}</p>${media}<div class="spopts" lang="en" dir="ltr">${q.opts.map(o => `<button type="button" class="btn ghost lg" data-act="spans" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
 }
 function vSprint() {

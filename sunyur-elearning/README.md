@@ -38,9 +38,10 @@ Then open http://127.0.0.1:8765 in a browser.
 1. Edit the text in `src/content/`.
 2. Check it: `node tools/lint_content.js 5` for a week's lessons (here Week 5), `node tools/lint_speak.js` for Speak Studio.
 3. Build it: `python3 tools/build.py`.
-4. Test it with the server from above still running. Both tests use a real browser and need [Playwright](https://playwright.dev):
+4. Test it with the server from above still running. The tests use a real browser and need [Playwright](https://playwright.dev):
    - `node tools/smoke.js` opens all 60 lessons.
    - `node tools/check_teach.js` uses the app as Murphy, then as the teacher with the tools.
+   - `node tools/check_look.js` checks what Murphy sees: a tapped lesson part shows its heading, and all text is easy to read in the light and the dark theme.
 5. After a change to a lesson's title, parts or words, run `node tools/build_teach.js` too, so that Bolt's plan and the Word card match. It needs `pdftotext`.
 
 ## The Teach button
