@@ -104,7 +104,9 @@ function playerHTML(ref, opt = {}) {
     <div class="end"><span class="voice">${t(inf.voices)}</span><span data-time>${dur ? mmss(dur) : ''}</span>${left}</div></div>`;
 }
 function stopAudio() {
+  AU.turn = (AU.turn || 0) + 1;
   try { AU.el.pause(); } catch (e) { /* */ }
+  if (AU.slow) { AU.slow.pause(); AU.slow = null; }
   if (AU.src) { try { AU.src.onended = null; AU.src.stop(); } catch (e) { /* */ } AU.src = null; }
   if (AU.btn) { AU.btn.classList.remove('playing'); AU.btn = null; }
   if (window.speechSynthesis) window.speechSynthesis.cancel();

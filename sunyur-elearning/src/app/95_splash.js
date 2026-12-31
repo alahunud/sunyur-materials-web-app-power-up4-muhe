@@ -2,7 +2,7 @@
 function initSplash() {
   const sp = $('#splash'), cv = $('#splash-cv'), shell = $('#shell');
   let seen = false; try { seen = sessionStorage.getItem('sunyur.in') === '1'; } catch (e) { /* */ }
-  if (seen) { sp.hidden = true; shell.removeAttribute('inert'); return; }
+  if (seen) { sp.hidden = true; shell.removeAttribute('inert'); teachReady(); return; }
   const ctx = cv.getContext('2d'); const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const C = { ink: '#fff3e0', ox: '#ffd9b0', ox2: '#ffc5b8', brick: '#ff6a47', verm: '#ff4b2b', orange: '#ff8a1f', amber: '#ffb627', copper: '#ffb784', teal: '#12b8a2', jade: '#86e0d2', cream: '#2a130c' };
   const RINGS = [
@@ -55,7 +55,7 @@ function initSplash() {
     if (sp.classList.contains('out')) return; try { sessionStorage.setItem('sunyur.in', '1'); } catch (e) { /* */ }
     boost = 0.001; bt = performance.now(); if (reduce) raf = requestAnimationFrame(frame);
     sp.classList.add('out'); shell.removeAttribute('inert');
-    setTimeout(() => { cancelAnimationFrame(raf); window.removeEventListener('resize', size); sp.hidden = true; const v = $('#view'); if (v) v.focus({ preventScroll: true }); }, 800);
+    setTimeout(() => { cancelAnimationFrame(raf); window.removeEventListener('resize', size); sp.hidden = true; const v = $('#view'); if (v) v.focus({ preventScroll: true }); teachReady(); }, 800);
   });
 }
 

@@ -15,6 +15,7 @@ function renderShell() {
   $('#shell').innerHTML = `<header class="top" id="top"><div class="wrap top-in">
     <a class="brand" href="#home" aria-label="Sunyur e-Learning Center">${brandMark()}<span lang="en" dir="ltr"><b>Sunyur</b><small>e-Learning Center</small></span></a>
     <nav class="nav" aria-label="${t('nav.course')}">${links}</nav>
+    ${teachBtn()}
     <div class="tools">
       <button type="button" class="trbtn" data-act="tropen" aria-expanded="false" aria-controls="trpop" aria-label="${esc(t('tr.open'))}">${ico('search')}<span>${t('tr.ph')}</span><kbd>/</kbd></button>
       <div class="seg" role="group" aria-label="${t('ui.lang')}">${LANGS.map(l => `<button type="button" data-act="lang" data-l="${l[0]}" aria-pressed="${ST.lang === l[0]}" title="${l[2]}" lang="${l[0]}">${l[1]}</button>`).join('')}</div>
@@ -317,6 +318,7 @@ function onClick(e) {
     case 'modal-close-nav': closeModal(); break;
     case 'play': openGame(); break;
     case 'game-exit': closeGame(); break;
+    case 'teach': teachToggle(); break;
   }
 }
 function copyText(txt, okMsg) {

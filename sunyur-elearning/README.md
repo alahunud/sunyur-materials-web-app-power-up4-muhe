@@ -26,7 +26,8 @@ Then open http://127.0.0.1:8765 in a browser.
 | `src/app/`, `src/css/`, `src/shell/` | How the app looks and works, and its words in English, Arabic and Chinese |
 | `src/manifest.json` | The order in which those files are put together |
 | `assets/` | Everything the page loads: 89 photos, 190 recordings, 85 PDFs with small previews, the translator's dictionary and the Brawl Bits game |
-| `tools/` | Scripts that build, check and test the app, and make recordings and PDFs |
+| `assets/teach/` | What the Teach button adds for this course: a plan for each lesson, the stickers and the Word card |
+| `tools/` | Scripts that build, check and test the app, and make recordings, PDFs, lesson plans for Bolt and stickers |
 | `teacher-keys/` | For the teacher: the answers to all 60 homework sheets, `pdf/keys.pdf` for Weeks 1 to 4 and `pdf/keys_5-12.pdf` for Weeks 5 to 12, with the private page that offers them. Murphy's app has no link to them |
 | `PLAN.md` | The plan for Weeks 5 to 12 |
 | `Murphy_Feelings_in_Colour_Homework.pdf` | Extra homework: 40 words for feelings, each with three colours to choose from |
@@ -37,14 +38,32 @@ Then open http://127.0.0.1:8765 in a browser.
 1. Edit the text in `src/content/`.
 2. Check it: `node tools/lint_content.js 5` for a week's lessons (here Week 5), `node tools/lint_speak.js` for Speak Studio.
 3. Build it: `python3 tools/build.py`.
-4. Test it with the server from above still running: `node tools/smoke.js`. It opens all 60 lessons in a real browser. It needs [Playwright](https://playwright.dev).
+4. Test it with the server from above still running. Both tests use a real browser and need [Playwright](https://playwright.dev):
+   - `node tools/smoke.js` opens all 60 lessons.
+   - `node tools/check_teach.js` uses the app as Murphy, then as the teacher with the tools.
+5. After a change to a lesson's title, parts or words, run `node tools/build_teach.js` too, so that Bolt's plan and the Word card match. It needs `pdftotext`.
+
+## The Teach button
+
+The button is in `src/app/92_teach.js`. Pressing it loads two folders and changes only the device it is pressed on:
+
+| Folder | What it is | Where to change it |
+| --- | --- | --- |
+| `assets/hoverdeck/` | Hover Deck and Bolt, the same for every ebook. `build.py` copies it from the kit | [`../hoverdeck-kit/hoverdeck/`](../hoverdeck-kit/README.md), never here |
+| `assets/teach/` | What belongs to this course | `index.js` (which tools Bolt offers) and `words.js` (the Word card) by hand, the other two with a script |
+
+- **Lesson plans:** `plans.js` comes from the lessons and from the lesson plan PDFs, through `node tools/build_teach.js`. A new word also needs its beats in `tools/data/beats.json`. The script names the words that have none.
+- **Stickers:** `stickers.js` is drawn by `python3 tools/build_stickers.py` (needs `pip install fonttools brotli uharfbuzz`).
+- **The teacher's notes** stay in the teacher's own browser. They are saved under the name of the page, from `teachPage()`, so do not rename pages.
 
 ## Put a change live
 
 1. `python3 tools/build.py --bump` gives the page a new version number and today's date.
 2. Ask Claude to update the live app with `dist/index.html` and any new files from `assets/`. A tool that wants a complete web page takes `dist/index.wrapped.html` instead.
 
-Files that are not sent stay as they are. One version can hold 511 files and 256 MB. The app has 452 files (165 MB), so put new recordings into fewer, longer files before adding many more weeks.
+Files that are not sent stay as they are. One version can hold 511 files and 256 MB. The app has 497 files (168 MB), so put new recordings into fewer, longer files before adding many more weeks.
+
+The page declares four permissions: `dictation`, `downloads`, `sample` and `tts`. Leave out `microphone`: a page that declares it cannot be shared with a public link, and Murphy would lose access.
 
 ## New recordings
 

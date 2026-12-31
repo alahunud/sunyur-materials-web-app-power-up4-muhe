@@ -7,8 +7,11 @@
   python3 tools/build.py --bump     the same, with the next version number and today's date in the footer:
                                     use it once each time the live app is updated
   python3 tools/build.py <page>     also says whether a saved copy of the live page is identical
+
+It also puts the teaching tools behind the Teach button next to the app: assets/hoverdeck is a copy of ../hoverdeck-kit/hoverdeck.
+Change the tools there, never in the copy.
 """
-import datetime, json, os, sys
+import datetime, json, os, shutil, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'src')
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -40,6 +43,12 @@ whole = read(ROOT, 'build', 'wrapper_pre.txt') + page + read(ROOT, 'build', 'wra
 write(page, ROOT, 'dist', 'index.html')
 write(whole, ROOT, 'dist', 'index.wrapped.html')
 write(whole, ROOT, 'assets', 'index.html')
+kit, copy = os.path.join(ROOT, '..', 'hoverdeck-kit', 'hoverdeck'), os.path.join(ROOT, 'assets', 'hoverdeck')
+if os.path.isdir(kit):
+    shutil.copytree(kit, copy, dirs_exist_ok=True)
+    old = [f for d, _, names in os.walk(copy) for f in (os.path.relpath(os.path.join(d, n), copy) for n in names) if not os.path.exists(os.path.join(kit, f))]
+    if old:
+        print('in assets/hoverdeck but no longer in the kit:', ', '.join(sorted(old)))
 print('version %d (%s), %d bytes' % (ver['n'], ver['at'], len(whole.encode('utf8'))))
 if ARGS:
     print('identical to', ARGS[0] + ':', open(ARGS[0], 'rb').read() == whole.encode('utf8'))

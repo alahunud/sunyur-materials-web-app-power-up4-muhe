@@ -1083,3 +1083,34 @@ details.partner summary{cursor:pointer;font-weight:700;color:var(--fg2)}
 .tbtext{white-space:pre-wrap;overflow-wrap:anywhere;padding:.7rem .85rem;border-radius:var(--r-sm);background:var(--card);border:1.5px solid var(--hard);line-height:1.55;font-size:.97rem}
 .tbook.compact .tbpage{padding:.8rem .9rem}
 .tbook.compact .tbtext{max-height:11rem;overflow:auto}
+
+/* ───────── Teach: the teacher's tools, Hover Deck and Bolt (app/92_teach.js) ───────── */
+.teachbtn{flex:none;display:inline-flex;align-items:center;gap:.4em;min-height:2.6em;padding-inline:.45em .95em;border:2px solid var(--hard);border-radius:99px;background:var(--card);color:var(--fg);font-weight:800;font-size:.95em;white-space:nowrap;box-shadow:2px 2px 0 var(--hard)}
+.teachbtn svg{width:1.75em;height:1.75em;flex:none}
+.teachbtn .th{fill:#ffc917;stroke:#1c1a17;stroke-width:3;stroke-linejoin:round}
+.teachbtn .tz{fill:#1c1a17}
+.teachbtn:hover{background:var(--s4);color:var(--ink)}
+.teachbtn[aria-pressed="true"]{background:#2a130c;color:#ffc65c}
+.teachbtn.busy svg{animation:teachbeat .8s ease-in-out infinite}
+@keyframes teachbeat{50%{transform:scale(.78) rotate(-14deg)}}
+@media (min-width:1151px) and (max-width:1380px){.teachbtn{width:2.75em;padding:0;justify-content:center}.teachbtn span{display:none}.nav a{padding-inline:.6em}.nav a[aria-current="page"]{padding-inline:calc(.6em - 2px)}}
+@media (max-width:1150px){.teachbtn{margin-inline-start:auto}.tools{margin-inline-start:0}}
+@media (max-width:700px){.brand small{display:none}}
+/* put away: nothing of the tools is on the screen */
+.teaching .stage{scroll-margin-top:calc(var(--top-h,5rem) + 4.5rem)}
+html:not(.teaching) :is(#hoverdeck,[data-hoverdeck]),html:has(.gamewrap) :is(#hoverdeck,[data-hoverdeck]){display:none!important}
+/* in use: the page keeps a strip free for the coloured tabs, on the left or right edge, or along the bottom of a phone */
+@media (min-width:761px){
+  .teaching{--tabs:clamp(16px,calc(66px - (100vw - var(--shell))/2),66px)}
+  .teaching .wrap{padding-left:var(--tabs);padding-right:var(--tabs)}
+  .teaching .top-in{padding-right:16px}
+  .teach-right.teaching .top-in{padding-left:16px;padding-right:var(--tabs)}
+  .teaching .tabbar{padding-left:58px;padding-right:58px}
+}
+@media (max-width:1380px){.teaching .brand small{display:none}}
+@media (max-width:760px){
+  .teaching .tabbar{bottom:48px;padding-bottom:.3rem}
+  .teaching #view{padding-bottom:9rem}
+  .teaching .foot{padding-bottom:calc(5.6rem + 52px)}
+  .teaching .toast{bottom:calc(5.6rem + 48px)}
+}

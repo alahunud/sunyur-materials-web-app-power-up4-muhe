@@ -2,7 +2,7 @@
 
 ![The Sunyur e-Learning course on a laptop and a phone, and Hover Deck open over an ebook](docs/cover.jpg)
 
-Two projects for teaching English. Each one works on its own.
+Two projects for teaching English. Each one works on its own, and Murphy's course has the teaching tools built in.
 
 | Project | What it is | Start here |
 | --- | --- | --- |
@@ -23,6 +23,16 @@ Murphy studies graphic design, so the course treats English like a design studio
 - **Help in Arabic and Chinese** at the touch of a button.
 - **Recordings** of every dialogue and reading text. Reading texts have two voices to choose from.
 - **85 PDFs** to print: homework, lesson plans, speaking packs and the app guide.
+
+### The Teach button
+
+![Lesson 7.3 with the tools: coloured tabs on the left, a highlighted word, the Word card, a sticker, and Bolt counting down the reading time](docs/course-teach.jpg)
+
+Press **Teach** in the top bar, the button with the yellow bolt, and Hover Deck and Bolt open over the course. Until then nothing of them is loaded.
+
+- **A plan for each of the 60 lessons.** Press Start: the clock runs, the page moves to the right part, and Bolt changes its tools from step to step.
+- **The Word card** shows the words of the lesson one by one: hear it, hear it slowly, clap the beats, see the meaning, tick it off.
+- **Eight stickers** drawn for this course.
 
 [Open it on your computer, change it, test it](sunyur-elearning/README.md)
 
